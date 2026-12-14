@@ -1,0 +1,255 @@
+/**
+ * Dados da home v2 (issues #9, #10 e #11): quais imagens entram em cada seção.
+ * As imagens ficam em src/assets/home/<id>.{webp,jpg,png} (ids herdados do canvas
+ * "Home v2"). Textos ficam em src/i18n/home.ts, nunca aqui.
+ */
+
+/** Páginas de projeto já publicadas (o resto aparece sem link até ganhar página). */
+const PROJECT_PAGES = {
+  teaGv: "/projetos/tea-gv/",
+} as const;
+
+/** Parede de projetos em p&b atrás do hero (4 fileiras que deslizam com o cursor). */
+export const HERO_WALL = [
+  "46f59f8451c5d776dd128ca0b098cce3",
+  "18a5d53192f9f73de1266ee561ecbeef",
+  "252a3afb781090fe82934c62b1ac4324",
+  "cacae04200ccb4864057b82c47864418",
+  "0c6b9d08206dcb36817635b758a66520",
+  "01f597092797f4bd1b569bb7acbafe5f",
+  "7c210ffc376a2613df4d01a063921967",
+  "24f077b23a437201430319e2739105e7",
+  "4d36a0e747cdc329f6fa6420cd462611",
+  "0fb07efe5243be38922eb16668d65c5d",
+  "5d3e50916390bf25816d1321b1027f2b",
+  "f7d86a769aab1d0ce84dadf80595893a",
+  "2bf453809b38f56800cd5cf58dbc9699",
+  "9f76cc8a6df6db6842f4c4f15eb2eaf5",
+  "dad48dcb14cab4f0cee0ebff672d98c6",
+  "18b40238035806ce9d11e1cb0c4c72b6",
+  "1d27afc46d663148e8d64cdf65d2bda7",
+  "7e5c26ce55ab589a7642de2c46ca87a6",
+  "97487d8758aceb7258e5643e425fcdb1",
+  "5ba18b1d8775afba19f8efd3786ba762",
+  "d1ef4df00fea8e90e0cb5681450cc286",
+] as const;
+
+export const HERO_PORTRAIT = "b0e60d38a640a78f890a589c7015fd5d";
+export const HERO_HALFTONE = "863897a9afb30b362d476a4fa4b78a6b";
+export const LOGO = "318db62ff904de6a778bb0f508d51f46";
+export const ABOUT_PORTRAIT = "7ed04ef32ca6ac686f718bf2b9085792";
+
+/** Destaque do portfólio. */
+export const FEATURED = { key: "arcanjo", img: "7c210ffc376a2613df4d01a063921967" } as const;
+
+/** Cards grandes (4 : 3). `page` liga o card à página do projeto, quando existe. */
+export const WORK_BIG = [
+  { key: "teaGv", img: "tea-gv/apresentacao-h-01", page: PROJECT_PAGES.teaGv },
+  { key: "benfeitores", img: "46f59f8451c5d776dd128ca0b098cce3" },
+  { key: "gru", img: "18a5d53192f9f73de1266ee561ecbeef" },
+] as const;
+
+/** Cards verticais (3 : 4). */
+export const WORK_SMALL = [
+  { key: "coroinhas", img: "3cbd9db95d55bcc64829310b6335cbea", year: "2024" },
+  { key: "anjos", img: "4d36a0e747cdc329f6fa6420cd462611", year: "2026" },
+  { key: "valorize", img: "0fb07efe5243be38922eb16668d65c5d", year: "2025" },
+] as const;
+
+/** Carrosséis: a capa abre um trilho com todas as lâminas. */
+export const RAILS = [
+  {
+    key: "ricardo",
+    ratio: "3 / 4",
+    slides: [
+      "24f077b23a437201430319e2739105e7",
+      "93378820cd1631a7a73fb7c839f95c7a",
+      "b560e840bc2f9a0ae613645a75d3ee6f",
+    ],
+  },
+  {
+    key: "ana",
+    ratio: "4 / 5",
+    slides: [
+      "18b40238035806ce9d11e1cb0c4c72b6",
+      "b8eb958f0c2a3ea27c9a87b9b8f77b86",
+      "9c5f087e0639c3b4c85f19b170458d15",
+      "b21fb71aa47b161e2593d5aecec23d4c",
+      "60d4efb8d20423eef30fe785a04c0871",
+      "30ff145ea85c97d5bbd8b77b1fe4e3d9",
+    ],
+  },
+  {
+    key: "compromisso",
+    ratio: "3 / 4",
+    slides: [
+      "1d27afc46d663148e8d64cdf65d2bda7",
+      "b5b7680d62c8d84e71258298ba2af9a8",
+      "92cb931cb27032d132f1320a99b0b615",
+      "2b17b7006d5288adcdebc735fb51fab0",
+      "f0344645cc0c4287a0e66720560e63dc",
+      "ef30bb71727a0fb6f4759b60dc772926",
+      "3279942375af9fa9619acabb4b57ec97",
+      "f1e3d31b26624add982797e1268faa2d",
+    ],
+  },
+  {
+    key: "bruna",
+    ratio: "4 / 5",
+    slides: [
+      "7e5c26ce55ab589a7642de2c46ca87a6",
+      "47483676eb8d5922db8730c8a88bfc0f",
+      "8c893b5693a78bdb4ac459f25813e494",
+      "7c0f1eb57324f37c3d01fb72fbc1fa2f",
+      "119d5a9a224603bd6666a57372ac22ec",
+      "dfacc314b895a7d690caf9b6d0f5ea99",
+    ],
+  },
+  {
+    key: "carlos",
+    ratio: "4 / 5",
+    slides: [
+      "97487d8758aceb7258e5643e425fcdb1",
+      "ca0d1efc03921a87e7149584644232f0",
+      "c34c4c5be0219cf5930f6218fc9b6533",
+      "a114041111ad3d54966ef78b33eaa577",
+      "4645aed342218d3885ec28a660c52d3c",
+      "5cc6f7f925655a46b70b3f25f7b4727e",
+    ],
+  },
+  {
+    key: "trissomia",
+    ratio: "3 / 4",
+    slides: [
+      "275717c4103c97f7052896bdf30fdaf0",
+      "9f1aaa67b4a254aa417bd513d828300b",
+      "5273b4f2152f6de374ff7f0eeebdbf48",
+      "6c8e12e63344db02cf780a61155ca560",
+      "9c87f06a7c379d88d10c1135ad3f878e",
+      "8069b90cd59dbf02cfb673aa82f0ef63",
+      "231c7793c98976d3f1ccb3fc7b1089b8",
+    ],
+  },
+  {
+    key: "superdotacao",
+    ratio: "3 / 4",
+    slides: [
+      "96f17f969f89f45e090dbd2ce7165eea",
+      "fc1effc53b46a205577663605fa0ba4f",
+      "1c4dee5cf1ddb30af775f0e7f3ff3802",
+      "1d47429ac213ae0566074734163c3912",
+      "c72e87aacb0416db886f21baf6604364",
+      "56d35cf529d3f6cfa96ff2071dd6c59a",
+    ],
+  },
+  {
+    key: "tdah",
+    ratio: "3 / 4",
+    slides: [
+      "42872eae459bcc63f3f1d4a78d18bf16",
+      "0af6890e9022d37903622d1a23b5810f",
+      "55c7828da8f4b1542da65e7d747e7cc7",
+      "27d117a05db00a93c50b47f610f2db6e",
+      "ce9a7947520f5199d62a3a52d44c77a8",
+      "78f5509ba800393e1f827a6a8dc0a11a",
+    ],
+  },
+  {
+    key: "mapa",
+    ratio: "3 / 4",
+    slides: [
+      "4097fecca64edf5124785142be33e1d1",
+      "9f3f6dc914228126f7d5a0a25ffa0a73",
+      "602ccd2e91159974fc0ed4dbd4237e28",
+      "b1ea6b1405046215613297f41f5e22c2",
+      "0bb1a8ccd5b8a66097f6c3e595b1cd54",
+      "8a7dd7716f6664299de0175504a44668",
+    ],
+  },
+  {
+    key: "tudo",
+    ratio: "4 / 5",
+    slides: [
+      "6e3cf2df04bc30487070f16fa679959d",
+      "6967864c1c1ff60ce9cbc6838c2e3046",
+      "e67042019b8ee41946b632a82568cc29",
+      "4e52674ef4c6145235b887b2ff471b05",
+      "a36d8588fe69bd67fbda76aa61f9ba27",
+      "df74fbbd3b9784fda1cb5272fbd10adf",
+    ],
+  },
+] as const;
+
+/** Estáticos (4 : 5), abrem no lightbox. */
+export const STATICS = [
+  "0c6b9d08206dcb36817635b758a66520",
+  "61324a6505e06ce21665a6dd6dd43333",
+  "3476eecdc5e294a9889f51051071c27b",
+  "b229eb7531b6d0de0830c4e79a49ea45",
+  "182524a6b26c555e7ba8d439dd13e038",
+  "18b40238035806ce9d11e1cb0c4c72b6",
+  "1d27afc46d663148e8d64cdf65d2bda7",
+  "7e5c26ce55ab589a7642de2c46ca87a6",
+  "97487d8758aceb7258e5643e425fcdb1",
+  "275717c4103c97f7052896bdf30fdaf0",
+  "96f17f969f89f45e090dbd2ce7165eea",
+  "42872eae459bcc63f3f1d4a78d18bf16",
+  "4097fecca64edf5124785142be33e1d1",
+  "6e3cf2df04bc30487070f16fa679959d",
+  "24f077b23a437201430319e2739105e7",
+  "d1ef4df00fea8e90e0cb5681450cc286",
+  "92403d1d3572795af61294d54ad1f820",
+  "7d59d1138f3312f0e5ac4647037693f9",
+] as const;
+
+/** Cobertura de eventos (CMAC e Congresso INA 2026): parede em perspectiva. */
+export const COVERAGE = [
+  "52419eecfe2bb3f4ce4122e20ceafe1b",
+  "59931065801ae9a28b5460f21c1f3654",
+  "c23165de84aab7aa5d20db8867e74701",
+  "70810cedff76aab789f07872444d85ca",
+  "a74ab091142099a71fe09d96c53f1b1f",
+  "6865953f087b8f8bb2a84ca648dcacc7",
+  "2d1bc6152b5fdf12c63833011b461531",
+  "cf07677c8ae4cee2b8f2486327f6e2a7",
+  "9efe09b6125a1d79f3eff59af9bb8a22",
+  "1583e2eb2f0f0436f72f241a565cd9c7",
+  "c2cd2d2ca87771a10e4ce728d98348be",
+  "179ae044951a69008c4ade866fd36c91",
+  "03e937a5545fb4b573d1cfab28c9e32f",
+  "cf3880ee912c2dd6caa2a7308bac80c9",
+  "04172f08b3e4b7a9fdf7b604c812e0b3",
+  "e15ae9c6870831853eb0a67af8e556b3",
+  "6695c2747c92dd4aa56b45878e2fd144",
+  "338b7efba7ed882b32f98a25e0bde9ed",
+  "0b77c97fcffa164b80e0790a2f6dc9c7",
+  "10168f8b731fb6c67494a279f528535b",
+  "b6421a46c3f8b5213962d52feb358437",
+  "9a79b7dadfc463916594a0e57cc6d1d8",
+  "432d4168d30d3fd9b19341ccee4d4795",
+  "7de97ab02e3faf17b5baac0ec1999d95",
+  "4eb700cfa9c4a047c34e8543f876c214",
+  "d461a20e4479180d4b8711c8a363658c",
+  "78252616486f6e307dc9183fed605c3e",
+  "a5bc3a9a33798ffe26d2a801a632e70d",
+  "9b7dab4987f94b680f167aa901259997",
+  "f5145f072f854723033cb907445d340e",
+] as const;
+
+/** Mais projetos: cinza que ganha cor sob o cursor. */
+export const MORE_PROJECTS = [
+  { key: "sitio", img: "f7d86a769aab1d0ce84dadf80595893a" },
+  { key: "oftalmo", img: "2bf453809b38f56800cd5cf58dbc9699" },
+  { key: "luau", img: "9f76cc8a6df6db6842f4c4f15eb2eaf5" },
+  { key: "triwer", img: "dad48dcb14cab4f0cee0ebff672d98c6" },
+  { key: "ejc", img: "01f597092797f4bd1b569bb7acbafe5f" },
+  { key: "estrateclass", img: "5d3e50916390bf25816d1321b1027f2b" },
+] as const;
+
+/** Imagens dos 4 passos do processo, na ordem. */
+export const PROCESS_IMGS = [
+  "57b153bc122ff5a8c0ea0e7d7638b4fa",
+  "252a3afb781090fe82934c62b1ac4324",
+  "2f6adc505f7b60824b2cd513b1f5a61c",
+  "341342bd4fd7f65d200ea7fbeaa25063",
+] as const;

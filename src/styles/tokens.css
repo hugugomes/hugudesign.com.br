@@ -24,6 +24,15 @@
   --gutter: 24px;
   --radius: 6px;
 
+  /* Seções escuras fixas da home (não mudam com o tema). */
+  --night: #070b12;
+  --deep: #0b1a2e;
+  --night-ink: #eef1f5;
+  --night-muted: #a6b1c0;
+  --deep-muted: #b9c6d6;
+  --sky: #6aaef0;
+  --brand: #0b4f8a;
+
   color-scheme: light;
 }
 

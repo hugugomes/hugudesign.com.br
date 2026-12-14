@@ -1,0 +1,492 @@
+---
+import { getImage } from "astro:assets";
+/**
+ * 5 · Portfólio: título que ganha peso perto do cursor e os projetos de identidade.
+ * 6 · Carrosséis: a capa abre o carrossel inteiro, com barra de progresso.
+ * 7 · Estáticos: uma peça por vez, ampliada no lightbox.
+ */
+import { FEATURED, RAILS, STATICS, WORK_BIG, WORK_SMALL } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import { localizedPath } from "../../lib/i18n";
+import Img from "../Img.astro";
+import Lightbox from "../Lightbox.astro";
+import Arrow from "./Arrow.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+
+let letter = 0;
+const titleWords = t.workTitle
+  .split(" ")
+  .map((word) => [...word].map((ch) => ({ ch, i: letter++ })));
+
+const big = WORK_BIG.map((p) => ({
+  ...p,
+  name: t.projects[p.key][0],
+  cat: t.projects[p.key][1],
+  href: "page" in p ? localizedPath(lang, p.page) : undefined,
+}));
+const small = WORK_SMALL.map((p) => ({
+  ...p,
+  name: t.projects[p.key][0],
+  cat: t.projects[p.key][1],
+}));
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const statics = await Promise.all(
+  STATICS.map(async (id, i) => ({
+    id,
+    caption: `${t.staticItem} ${pad(i + 1)}`,
+    full: (await getImage({ src: homeImage(id), width: 1080, format: "webp" })).src,
+    thumb: (await getImage({ src: homeImage(id), width: 240, format: "webp" })).src,
+  })),
+);
+---
+
+<section id="trabalhos" class="sec stk work">
+  <div class="wrap">
+    <p class="eyebrow">{t.workLabel}</p>
+    <h2 class="prox" data-prox>
+      <span class="sr-only">{t.workTitle}</span>
+      <span aria-hidden="true" class="prox-line">
+        {
+          titleWords.map((letters) => (
+            <span class="prox-word">
+              {letters.map((l) => (
+                <span class="pl" data-i={l.i}>{l.ch}</span>
+              ))}
+            </span>
+          ))
+        }
+      </span>
+    </h2>
+
+    <figure class="feat">
+      <Img
+        src={homeImage(FEATURED.img)}
+        alt={t.arcanjoAlt}
+        ratio="3000 / 1688"
+        widths={[640, 960, 1320, 1800]}
+        sizes="(max-width: 1368px) 94vw, 1320px"
+        class="card-img"
+      />
+      <figcaption class="cap">
+        <span><strong>{t.projects.arcanjo[0]}</strong> <span class="muted">{t.projects.arcanjo[1]}</span></span>
+      </figcaption>
+    </figure>
+
+    <ul class="cards cards-big">
+      {
+        big.map((p) => (
+          <li>
+            {p.href ? (
+              <a class="card" href={p.href}>
+                <Img src={homeImage(p.img)} alt={p.name} ratio="4 / 3" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
+                <span class="cap">
+                  <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
+                  <span class="more">{t.seeProject} <Arrow /></span>
+                </span>
+              </a>
+            ) : (
+              <div class="card">
+                <Img src={homeImage(p.img)} alt={p.name} ratio="4 / 3" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
+                <span class="cap">
+                  <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
+                </span>
+              </div>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="cards cards-small">
+      {
+        small.map((p) => (
+          <li class="card">
+            <Img src={homeImage(p.img)} alt={p.name} ratio="3 / 4" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
+            <span class="cap">
+              <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
+              <span class="muted">{p.year}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="sec is-soft stk rails">
+  <div class="wrap stack">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.railsLabel}</p>
+        <h2 class="h2">{t.railsTitle}</h2>
+      </div>
+    </div>
+
+    {
+      RAILS.map((r) => {
+        const [title, client] = t.rails[r.key];
+        return (
+          <div class="panel" id={`rail-${r.key}`} hidden data-rail-panel>
+            <div class="panel-head">
+              <div class="panel-title">
+                <strong class="serif">{title}</strong>
+                <span class="eyebrow">{client}</span>
+              </div>
+              <div class="panel-tools">
+                <span class="count" data-rail-count aria-live="polite">01 / {pad(r.slides.length)}</span>
+                <button type="button" class="close" aria-label={t.closeRail} data-rail-close>
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" fill="none"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="bar" aria-hidden="true"><span data-rail-bar style={`transform: scaleX(${(1 / r.slides.length).toFixed(3)})`}></span></div>
+            <ul class="rail" tabindex="0" aria-label={title} data-rail data-total={r.slides.length}>
+              {r.slides.map((id, k) => (
+                <li class="slide">
+                  <Img
+                    src={homeImage(id)}
+                    alt={`${title}, ${t.slide} ${k + 1}`}
+                    ratio={r.ratio}
+                    widths={[340, 680]}
+                    sizes="340px"
+                    fit="contain"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })
+    }
+
+    <ul class="covers">
+      {
+        RAILS.map((r) => {
+          const [title, client] = t.rails[r.key];
+          return (
+            <li>
+              <button type="button" class="cover-btn" aria-expanded="false" aria-controls={`rail-${r.key}`} data-rail-open>
+                <span class="cover">
+                  <Img src={homeImage(r.slides[0])} alt="" ratio={r.ratio} widths={[240, 480]} sizes="(max-width: 720px) 42vw, 220px" />
+                </span>
+                <span class="cover-cap">
+                  <strong>{title}</strong>
+                  <br />
+                  <span class="muted">{client} · {r.slides.length} {t.slides}</span>
+                </span>
+              </button>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="sec stk statics">
+  <div class="wrap stack-sm">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.staticsLabel}</p>
+        <h2 class="h2 h2-sm">{t.staticsTitle}</h2>
+      </div>
+      <span class="muted hint">{t.staticsHint}</span>
+    </div>
+    <ul class="minis" data-gallery data-title={t.staticsName} data-orient="portrait">
+      {
+        statics.map((s) => (
+          <li>
+            <button type="button" class="mini" data-full={s.full} data-caption={s.caption} aria-label={`${t.zoom}: ${s.caption}`}>
+              <img src={s.thumb} alt="" width="120" height="150" loading="lazy" decoding="async" />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<Lightbox labels={t.lb} />
+
+<style>
+  .work {
+    padding-bottom: 120px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .prox {
+    margin: 18px 0 72px;
+    font-size: clamp(56px, 8.6vw, 148px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    font-weight: 560;
+    font-stretch: 85%;
+  }
+  .prox-line {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.24em;
+  }
+  .prox-word {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+  .pl {
+    display: inline-block;
+    font-variation-settings: "wght" var(--w, 560), "wdth" var(--d, 85);
+    transition:
+      font-variation-settings var(--dur-hover) var(--ease-out),
+      color var(--dur-hover);
+  }
+  .pl.on {
+    color: var(--accent);
+  }
+
+  .feat {
+    margin: 0 0 56px;
+  }
+  .card-img,
+  .feat :global(.img) {
+    border-radius: 8px;
+  }
+  .card :global(.img img),
+  .feat :global(.img img) {
+    transition: transform 600ms var(--ease-out);
+  }
+  .card:hover :global(.img img),
+  .feat:hover :global(.img img) {
+    transform: scale(1.03);
+  }
+  .cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding-top: 14px;
+    font-size: 17px;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 40px 28px;
+    align-items: start;
+  }
+  .cards-big {
+    margin-bottom: 56px;
+  }
+  .card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: expand var(--dur-expand) var(--ease-out) both;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  @keyframes expand {
+    from {
+      clip-path: inset(0 70% 0 0 round 8px);
+      opacity: 0.4;
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 8px);
+      opacity: 1;
+    }
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .panel-title strong {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .panel-tools {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .count {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .close {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bar {
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .rail {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 12px;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .slide {
+    flex: 0 0 min(340px, 78vw);
+    scroll-snap-align: start;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .covers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(160px, 42%), 1fr));
+    gap: 20px;
+  }
+  .cover-btn {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .cover-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  .cover {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      box-shadow var(--dur-hover);
+  }
+  .cover-btn:hover .cover {
+    transform: translateY(var(--hover-lift));
+    box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.45);
+  }
+  .cover-btn[aria-expanded="true"] .cover {
+    outline: 2px solid var(--accent);
+  }
+  .cover-cap {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .statics {
+    padding-block: 120px;
+  }
+  .hint {
+    font-size: 14px;
+  }
+  .minis {
+    list-style: none;
+    margin: 0;
+    padding: 8px 2px 16px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .mini {
+    all: unset;
+    display: block;
+    cursor: zoom-in;
+    width: 120px;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--soft);
+    box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.4);
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mini:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .mini:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pl,
+    .bar span,
+    .cover,
+    .mini,
+    .card :global(.img img),
+    .feat :global(.img img) {
+      transition: none;
+    }
+    .panel {
+      animation: none;
+    }
+  }
+</style>

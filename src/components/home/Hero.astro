@@ -1,0 +1,386 @@
+---
+import { getImage, Image } from "astro:assets";
+/**
+ * 1 · Hero: parede de projetos em p&b ao fundo, HUGU/GOMES subindo letra a letra
+ * e o retrato com uma lente de retícula que segue o cursor.
+ * 2 · Faixa curva: o que eu faço, correndo numa onda (com botão de pausa).
+ */
+import { HERO_HALFTONE, HERO_PORTRAIT, HERO_WALL } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import { wavePath } from "../../lib/wave";
+import Arrow from "./Arrow.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+
+const wall = await Promise.all(
+  HERO_WALL.map((id) => getImage({ src: homeImage(id), width: 360, format: "webp" })),
+);
+const rows = [0, 1, 2, 3].map((r) =>
+  wall
+    .slice(r * 3)
+    .concat(wall.slice(0, r * 3))
+    .slice(0, 10),
+);
+const words: [string, number][] = [
+  ["HUGU", 0],
+  ["GOMES", 4],
+];
+const strip = `${t.strip} `.repeat(6);
+// Onda padrão para 1440px de largura; o script refaz a curva na largura real da tela.
+const curve = wavePath(1440, 220);
+const guide = wavePath(1440, 220, 6);
+---
+
+<section id="topo" class="hero" data-hero>
+  <div class="wall" aria-hidden="true">
+    {
+      rows.map((imgs, r) => (
+        <div class="wall-row" style={`--dir: ${r % 2 ? -1 : 1}; --off: ${r % 2 ? -140 : -40}px`}>
+          {imgs.map((img) => (
+            <img src={img.src} alt="" width="260" height="180" loading="lazy" decoding="async" />
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="wrap meta">
+    <span>{t.kicker}</span>
+    <span>{t.place}</span>
+  </div>
+
+  <div class="wrap stage">
+    <h1 class="name">
+      <span class="sr-only">Hugu Gomes</span>
+      {
+        words.map(([word, offset], w) => (
+          <span class:list={["line", { blue: w === 1 }]} aria-hidden="true">
+            {[...word].map((ch, i) => (
+              <span class="ch" style={`--i: ${offset + i}`}>{ch}</span>
+            ))}
+          </span>
+        ))
+      }
+    </h1>
+    <div class="portrait" data-lens>
+      <Image
+        src={homeImage(HERO_PORTRAIT)}
+        alt={t.photoAlt}
+        widths={[480, 800, 1100]}
+        sizes="(max-width: 720px) 90vw, 640px"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="photo"
+      />
+      <Image
+        src={homeImage(HERO_HALFTONE)}
+        alt=""
+        aria-hidden="true"
+        widths={[480, 800, 1100]}
+        sizes="(max-width: 720px) 90vw, 640px"
+        loading="lazy"
+        decoding="async"
+        class="photo halftone"
+      />
+      <span class="ring" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="wrap foot">
+    <p class="sub">{t.heroSub}</p>
+    <div class="actions">
+      <div class="btns">
+        <a class="btn btn-main pro" href="#trabalhos">{t.heroBtn1}</a>
+        <a class="btn glass glass-btn more" href="#contato">{t.heroBtn2} <Arrow /></a>
+      </div>
+      <span class="hint">{t.heroHint}</span>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label={t.stripLabel} data-strip>
+  <p class="sr-only">{t.strip.replaceAll("✦", "·")}</p>
+  <svg class="wave" viewBox="0 0 1440 220" aria-hidden="true" data-strip-svg>
+    <path id="strip-curve" d={curve} fill="none" data-strip-path></path>
+    <path class="guide" d={guide} data-strip-guide></path>
+    <text><textPath href="#strip-curve" data-strip-text>{strip}</textPath></text>
+  </svg>
+  <button type="button" class="pause" aria-pressed="false" aria-label={t.stripPause} data-strip-toggle>
+    <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+    <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"></path></svg>
+  </button>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    margin-top: -76px;
+    padding: 108px var(--gutter) 0;
+    background: var(--night);
+    color: var(--night-ink);
+    overflow: hidden;
+  }
+  .wall {
+    position: absolute;
+    inset: -20% -10%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transform: rotate(-10deg);
+    filter: grayscale(1) brightness(0.32) contrast(1.05);
+    pointer-events: none;
+  }
+  .wall-row {
+    display: flex;
+    gap: 18px;
+    transform: translateX(calc(var(--dir) * var(--hx, 0) * 70px + var(--off)));
+    transition: transform 1.4s var(--ease-out);
+  }
+  .wall-row img {
+    width: 260px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex: 0 0 auto;
+  }
+  .vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      70% 60% at 50% 45%,
+      rgb(7 11 18 / 0.25) 0%,
+      rgb(7 11 18 / 0.85) 70%,
+      var(--night) 100%
+    );
+    pointer-events: none;
+  }
+  .meta {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--night-muted);
+    font-weight: 600;
+  }
+  .stage {
+    position: relative;
+    margin-top: 16px;
+    height: clamp(520px, 58vw, 800px);
+    border-bottom: 1px solid rgb(238 241 245 / 0.14);
+  }
+  .name {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    margin: 0;
+    pointer-events: none;
+    text-align: center;
+    font-stretch: 70%;
+    font-weight: 900;
+    font-size: clamp(84px, 17vw, 260px);
+    line-height: 0.82;
+    letter-spacing: -0.02em;
+  }
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.02em;
+  }
+  .blue {
+    color: var(--sky);
+  }
+  .ch {
+    display: inline-block;
+    animation: rise var(--dur-rise) var(--ease-hero) both;
+    animation-delay: calc(150ms + var(--i) * var(--rise-step));
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  .portrait {
+    position: absolute;
+    z-index: 2;
+    bottom: 0;
+    left: 50%;
+    height: 90%;
+    aspect-ratio: 1100 / 1183;
+    translate: -50% 0;
+    cursor: crosshair;
+    --mx: 50%;
+    --my: 38%;
+    animation: portrait-in var(--dur-rise) var(--ease-hero) 550ms both;
+  }
+  @keyframes portrait-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  .portrait :global(.photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .portrait :global(.halftone) {
+    --lens: radial-gradient(circle 130px at var(--mx) var(--my), #000 0 97%, transparent 100%);
+    -webkit-mask-image: var(--lens);
+    mask-image: var(--lens);
+  }
+  .ring {
+    position: absolute;
+    left: var(--mx);
+    top: var(--my);
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 1px solid rgb(238 241 245 / 0.7);
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .foot {
+    position: relative;
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 56px;
+  }
+  .sub {
+    margin: 0;
+    max-width: 560px;
+    font-size: clamp(18px, 1.6vw, 22px);
+    line-height: 1.45;
+    color: #d6dde6;
+  }
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btns .more {
+    color: var(--night-ink);
+  }
+  .hint {
+    font-size: 13px;
+    color: var(--night-muted);
+  }
+  @media (hover: none) {
+    .hint,
+    .ring {
+      display: none;
+    }
+    .portrait :global(.halftone) {
+      display: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .stage {
+      height: 520px;
+    }
+    .portrait {
+      height: 78%;
+    }
+  }
+
+  .strip {
+    position: relative;
+    background: var(--night);
+    color: var(--night-ink);
+    padding: 8px 0 24px;
+  }
+  .wave {
+    display: block;
+    width: 100%;
+    height: 220px;
+    overflow: visible;
+  }
+  .wave text {
+    font: 800 44px/1 var(--font-sans);
+    font-stretch: 80%;
+    fill: currentColor;
+    letter-spacing: 0.01em;
+  }
+  .guide {
+    fill: none;
+    stroke: rgb(106 174 240 / 0.28);
+    stroke-width: 1;
+  }
+  .pause {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgb(238 241 245 / 0.22);
+    background: var(--night);
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pause .i-play,
+  .pause[aria-pressed="true"] .i-pause {
+    display: none;
+  }
+  .pause[aria-pressed="true"] .i-play {
+    display: block;
+  }
+  @media (max-width: 720px) {
+    .wave {
+      height: 160px;
+    }
+    .wave text {
+      font-size: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ch,
+    .portrait {
+      animation: none;
+    }
+    .wall-row {
+      transition: none;
+    }
+    .pause {
+      display: none;
+    }
+  }
+</style>
