@@ -8,7 +8,7 @@ Se uma instrução de chat entrar em conflito com este arquivo, pergunte ao Hugu
 - Portfólio de **Hugu Gomes** (designer, branding e social media). Público: clientes no Brasil e no exterior.
 - **Astro** (site estático) + TypeScript + CSS puro. Idiomas: `/` (PT-BR), `/en/`, `/es/`. Páginas: home, cases, `/links/` e `/cv/`.
 - Hospedagem: **Cloudflare Pages** (projeto `hugudesign`, `hugudesign.pages.dev`), com DNS e e-mail (`contato@`) no Cloudflare. O Pages publica sozinho quando um PR entra na `main` e gera uma prévia por branch (`https://<branch-com-hifens>.hugudesign.pages.dev`).
-- Transição: enquanto a migração (#19) não acontece, a raiz do domínio ainda é o WordPress antigo na Hostinger, e o Worker `quiet-snowflake-0e41` leva só `/links*`, `/en/links*`, `/es/links*` e `/_astro/*` para o Pages. Apontar o domínio inteiro para o Pages é decisão do Hugu.
+- Domínio: desde 14/12/2026, `hugudesign.com.br` e `www` apontam direto para o Pages (domínios personalizados do projeto `hugudesign`). O WordPress antigo na Hostinger e o Worker de transição foram desligados (#19). O e-mail `contato@` continua pelo Email Routing do Cloudflare.
 - Cabeçalhos e redirecionamentos do Pages ficam em `public/_headers` e `public/_redirects`.
 - Referência visual e de textos: a pasta `docs/prototipo/` (protótipo aprovado) e `docs/conteudo/`.
 
