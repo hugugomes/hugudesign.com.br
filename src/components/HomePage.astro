@@ -1,12 +1,19 @@
 ---
 /**
- * Home nos três idiomas (issue #8). As seções (hero, portfólio, serviços…)
- * entram nas issues #9–#11; por enquanto mostra só a abertura.
+ * Home v2 nos três idiomas (issues #9, #10 e #11), a partir do canvas "Home v2"
+ * aprovado pelo Hugu em 14/12/2026. Uma seção = um efeito principal.
  */
 import { homeText } from "../i18n/home";
 import { HTML_LANG, type Lang } from "../i18n/ui";
 import Base from "../layouts/Base.astro";
 import { alternates } from "../lib/i18n";
+import "../styles/home.css";
+import Closing from "./home/Closing.astro";
+import Hero from "./home/Hero.astro";
+import Intro from "./home/Intro.astro";
+import Services from "./home/Services.astro";
+import Showcase from "./home/Showcase.astro";
+import Work from "./home/Work.astro";
 import SiteNav from "./SiteNav.astro";
 
 interface Props {
@@ -27,41 +34,19 @@ const t = homeText[lang];
     />
   </Fragment>
 
+  <a class="skip" href="#conteudo">{t.skip}</a>
   <SiteNav lang={lang} />
 
-  <main id="topo" class="open">
-    <p class="kicker enter" style="--i: 0">{t.kicker}</p>
-    <h1 class="enter" style="--i: 1">Hugu Gomes</h1>
-    <p class="enter" style="--i: 2">{t.soon}</p>
+  <main id="conteudo" class="home">
+    <Hero lang={lang} />
+    <Intro lang={lang} />
+    <Work lang={lang} />
+    <Showcase lang={lang} />
+    <Services lang={lang} />
+    <Closing lang={lang} />
   </main>
 </Base>
 
-<style>
-  .open {
-    min-height: calc(100dvh - 73px);
-    display: grid;
-    place-content: center;
-    gap: 0.5rem;
-    padding: var(--gutter);
-    text-align: center;
-  }
-  .kicker {
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  h1 {
-    margin: 0;
-    font-size: clamp(3rem, 12vw, 9rem);
-    font-stretch: 70%;
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-  }
-  p {
-    margin: 0;
-  }
-</style>
+<script>
+  import "../scripts/home";
+</script>

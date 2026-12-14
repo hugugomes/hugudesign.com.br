@@ -1,0 +1,421 @@
+---
+/**
+ * 11 · Sobre, 12 · CTA (palavras com malha azul subindo com a rolagem), rodapé
+ * e o mascote HG (cubo pixelado que olha para o cursor, sem animação em loop).
+ * Depoimentos ficam fora até existirem textos reais autorizados.
+ */
+import { ABOUT_PORTRAIT } from "../../config/home";
+import { LINKS } from "../../config/links";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import { localizedPath } from "../../lib/i18n";
+import Img from "../Img.astro";
+import Arrow from "./Arrow.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+const ctaWords = t.ctaTitle.split(" ");
+const socials = [
+  ["Instagram", LINKS.instagram],
+  ["Behance", LINKS.behance],
+  ["LinkedIn", LINKS.linkedin],
+  ["YouTube", LINKS.youtube],
+] as const;
+---
+
+<section id="sobre" class="sec stk about">
+  <div class="wrap grid">
+    <div class="photo">
+      <Img src={homeImage(ABOUT_PORTRAIT)} alt={t.photoAlt} ratio="900 / 1218" sizes="(max-width: 720px) 94vw, 460px" />
+    </div>
+    <div class="copy">
+      <p class="eyebrow">{t.aboutLabel}</p>
+      <h2 class="name">Hugu Gomes</h2>
+      <p>{t.aboutP1}</p>
+      <p>{t.aboutP2}</p>
+      <blockquote class="serif">
+        “{t.quote}” <span class="by">— {t.quoteBy}</span>
+      </blockquote>
+      <div class="links">
+        <a class="more" href={localizedPath(lang, "links")}>{t.linksBtn} <Arrow /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="sec is-night stk cta">
+  <div class="wrap stack">
+    <p class="eyebrow">{t.ctaLabel}</p>
+    <h2 class="cta-title">
+      <span class="sr-only">{t.ctaTitle}</span>
+      {
+        ctaWords.map((w, i) => (
+          <span class="mword" aria-hidden="true" style={`animation-range: entry ${20 + i * 12}% cover ${30 + i * 6}%`}>{w}</span>
+        ))
+      }
+    </h2>
+    <p class="lede">{t.ctaText}</p>
+    <div class="btns">
+      <a class="btn btn-main pro big" href={LINKS.whatsapp}>{t.ctaBtn}</a>
+      <a class="btn glass glass-btn more big" href={`mailto:${LINKS.email}`}>{LINKS.email} <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap row">
+    <span>© 2026 Hugu Gomes · {t.footerPlace}</span>
+    <ul>
+      {socials.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
+      <li><a href={localizedPath(lang, "links")}>Links</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="bot" data-bot>
+  <div class="pop" id="hg-bot" role="dialog" aria-label="HG" hidden data-bot-pop>
+    <p>{t.botHi}</p>
+    <a href="#trabalhos" class="pop-link" data-bot-close>{t.botWork} →</a>
+    <a href={LINKS.whatsapp} class="pop-link pop-main">{t.botQuote} →</a>
+  </div>
+  <button type="button" class="cube-btn" aria-label={t.botLabel} aria-expanded="false" aria-controls="hg-bot" data-bot-toggle>
+    <span class="cube" data-bot-cube>
+      <span class="face front">
+        <svg viewBox="0 0 20 20" width="56" height="56" aria-hidden="true">
+          <g fill="#15120F" shape-rendering="crispEdges">
+            <rect x="0" y="0" width="20" height="4"></rect>
+            <rect x="0" y="4" width="3" height="2"></rect><rect x="4" y="4" width="2" height="2"></rect><rect x="7" y="4" width="3" height="1"></rect><rect x="11" y="4" width="2" height="2"></rect><rect x="14" y="4" width="3" height="1"></rect><rect x="18" y="4" width="2" height="3"></rect>
+            <rect x="5" y="6" width="1" height="1"></rect><rect x="12" y="6" width="1" height="1"></rect><rect x="0" y="6" width="1" height="2"></rect>
+          </g>
+          <g fill="#2B2420" shape-rendering="crispEdges"><rect x="2" y="1" width="1" height="1"></rect><rect x="6" y="2" width="1" height="1"></rect><rect x="10" y="1" width="1" height="1"></rect><rect x="14" y="2" width="1" height="1"></rect><rect x="17" y="1" width="1" height="1"></rect></g>
+          <rect x="4.3" y="7.4" width="3.2" height=".7" rx=".35" fill="#15120F"></rect>
+          <rect x="12.5" y="7.4" width="3.2" height=".7" rx=".35" fill="#15120F"></rect>
+          <circle cx="6.2" cy="11" r="3" fill="#EEF4FA"></circle>
+          <circle cx="13.8" cy="11" r="3" fill="#EEF4FA"></circle>
+          <g class="eyes" data-bot-eyes>
+            <circle cx="6.2" cy="11" r="1.15" fill="#15120F"></circle>
+            <circle cx="13.8" cy="11" r="1.15" fill="#15120F"></circle>
+            <circle cx="6.65" cy="10.55" r=".38" fill="#FFFFFF"></circle>
+            <circle cx="14.25" cy="10.55" r=".38" fill="#FFFFFF"></circle>
+          </g>
+          <g fill="none" stroke="#15120F" stroke-width=".8" stroke-linecap="round">
+            <circle cx="6.2" cy="11" r="3"></circle>
+            <circle cx="13.8" cy="11" r="3"></circle>
+            <path d="M9.2 10.6 Q10 9.9 10.8 10.6"></path>
+            <path d="M3.2 10.7 L0 10.2 M16.8 10.7 L20 10.2"></path>
+          </g>
+          <circle cx="3.4" cy="15.2" r="1" fill="#FF9FB6" opacity=".55"></circle>
+          <circle cx="16.6" cy="15.2" r="1" fill="#FF9FB6" opacity=".55"></circle>
+          <path d="M8.2 15.3 Q10 17.1 11.8 15.3" fill="none" stroke="#15120F" stroke-width=".8" stroke-linecap="round"></path>
+        </svg>
+      </span>
+      <span class="face side r"></span>
+      <span class="face side l"></span>
+      <span class="face top"></span>
+      <span class="face side b"></span>
+    </span>
+  </button>
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 56px;
+    align-items: center;
+  }
+  .photo {
+    max-width: 460px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #e9e9e9;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .copy p:not(.eyebrow) {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .name {
+    margin: 0;
+    font-size: clamp(36px, 4vw, 60px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  blockquote {
+    margin: 8px 0 0;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.25;
+  }
+  .by {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .cta {
+    padding-block: 150px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+  .cta-title {
+    margin: 0;
+    font-size: clamp(56px, 9vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-stretch: 78%;
+    font-weight: 900;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.22em;
+  }
+  .mword {
+    display: inline-block;
+    padding-bottom: 0.08em;
+    background:
+      radial-gradient(60% 80% at 20% 30%, #6aaef0 0%, transparent 60%),
+      radial-gradient(50% 70% at 80% 60%, #0b4f8a 0%, transparent 65%),
+      radial-gradient(40% 60% at 50% 100%, #cfe4fb 0%, transparent 60%),
+      #1d6fbf;
+    background-size: 160% 160%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  @supports (animation-timeline: view()) {
+    .mword {
+      animation-name: mword;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+  }
+  @keyframes mword {
+    from {
+      transform: translateY(60%);
+      opacity: 0;
+      filter: blur(6px);
+    }
+    to {
+      transform: none;
+      opacity: 1;
+      filter: none;
+    }
+  }
+  .lede {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.5;
+    max-width: 620px;
+    color: #c9d4e2;
+  }
+  .btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .big {
+    height: 60px;
+    padding: 0 30px;
+    font-size: 17px;
+  }
+  .btns .more {
+    color: var(--night-ink);
+  }
+
+  .foot {
+    padding: 40px var(--gutter);
+    background: var(--night);
+    color: var(--night-muted);
+    border-top: 1px solid rgb(238 241 245 / 0.12);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    padding-right: 96px;
+  }
+  .row ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .row a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+  .row a:hover {
+    color: var(--night-ink);
+  }
+
+  .bot {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .pop {
+    width: 260px;
+    padding: 18px;
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform-origin: bottom right;
+    animation: pop 350ms var(--ease-hero) both;
+  }
+  .pop[hidden] {
+    display: none;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .pop p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .pop-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .pop-main {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: transparent;
+  }
+  .cube-btn {
+    width: 76px;
+    height: 76px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    perspective: 360px;
+    padding: 0;
+  }
+  .cube {
+    --bf: #3d86d6;
+    --bs: #0b4f8a;
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin: 10px;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 12deg)) rotateY(var(--ry, -24deg));
+    transition: transform 180ms var(--ease-out);
+  }
+  :global(:root[data-theme="dark"]) .cube {
+    --bf: #6aaef0;
+    --bs: #2f6ca8;
+  }
+  .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: var(--bs);
+  }
+  .front {
+    transform: translateZ(28px);
+    background: linear-gradient(160deg, var(--bf) 0%, var(--bs) 140%);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(255 255 255 / 0.18),
+      inset 0 -6px 10px rgb(0 0 0 / 0.18);
+    overflow: hidden;
+  }
+  .front svg {
+    display: block;
+  }
+  .r {
+    transform: rotateY(90deg) translateZ(28px);
+  }
+  .l {
+    transform: rotateY(-90deg) translateZ(28px);
+  }
+  .top {
+    transform: rotateX(90deg) translateZ(28px);
+    background: #15120f;
+  }
+  .b {
+    transform: rotateX(-90deg) translateZ(28px);
+  }
+  .eyes {
+    transform: translate(calc(var(--ex, 0) * 1px), calc(var(--ey, 0) * 1px));
+  }
+
+  @media (max-width: 720px) {
+    .bot {
+      right: 8px;
+      bottom: 8px;
+    }
+    .cube-btn {
+      scale: 0.78;
+      transform-origin: bottom right;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mword {
+      animation: none;
+    }
+    .pop {
+      animation: none;
+    }
+    .cube {
+      transition: none;
+    }
+  }
+</style>

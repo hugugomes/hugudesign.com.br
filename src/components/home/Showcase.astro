@@ -1,0 +1,262 @@
+---
+import { getImage } from "astro:assets";
+/**
+ * 8 · Cobertura de eventos: parede infinita em perspectiva (com pausa; para fora da tela).
+ * 9 · Mais projetos: imagens em cinza que ganham cor sob o cursor.
+ */
+import { COVERAGE, MORE_PROJECTS } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+
+const tiles = await Promise.all(
+  COVERAGE.map((id) => getImage({ src: homeImage(id), width: 320, format: "webp" })),
+);
+const cols = [0, 1, 2, 3, 4].map((k) => tiles.filter((_, i) => i % 5 === k));
+
+const more = await Promise.all(
+  MORE_PROJECTS.map(async (p) => ({
+    ...p,
+    name: t.more[p.key][0],
+    cat: t.more[p.key][1],
+    img: await getImage({
+      src: homeImage(p.img),
+      widths: [480, 800],
+      sizes: "(max-width: 720px) 94vw, 420px",
+      format: "webp",
+    }),
+  })),
+);
+---
+
+<section class="sec is-night stk coverage">
+  <div class="wrap sec-head">
+    <div>
+      <p class="eyebrow">{t.coverageLabel}</p>
+      <h2 class="h2">{t.coverageTitle}</h2>
+      <p class="lede">{t.coverageText}</p>
+    </div>
+    <button type="button" class="pause" aria-pressed="false" aria-label={t.coveragePause} data-drift-toggle>
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"></path></svg>
+    </button>
+  </div>
+  <div class="drift" aria-hidden="true" data-drift>
+    <div class="plane">
+      {
+        cols.map((col, k) => (
+          <div class:list={["dcol", { down: k % 2 === 1 }]}>
+            {[...col, ...col].map((img) => (
+              <img src={img.src} alt="" width="320" height="400" loading="lazy" decoding="async" />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="fade"></div>
+  </div>
+</section>
+
+<section class="sec is-deep stk morep">
+  <div class="wrap stack">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.moreLabel}</p>
+        <h2 class="h2 h2-sm">{t.moreTitle}</h2>
+      </div>
+    </div>
+    <ul class="chroma-grid">
+      {
+        more.map((m) => (
+          <li>
+            <div class="chroma" data-chroma>
+              <img class="gray" src={m.img.src} srcset={m.img.srcSet.attribute} sizes={m.img.attributes.sizes} alt={m.name} loading="lazy" decoding="async" />
+              <img class="color" src={m.img.src} srcset={m.img.srcSet.attribute} sizes={m.img.attributes.sizes} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            </div>
+            <span class="cap"><strong>{m.name}</strong> <span class="muted">{m.cat}</span></span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .coverage {
+    padding: 120px 0 0;
+    overflow: hidden;
+  }
+  .coverage .sec-head {
+    padding: 0 var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+  .lede {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--deep-muted);
+  }
+  .pause {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgb(238 241 245 / 0.22);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pause .i-play,
+  .pause[aria-pressed="true"] .i-pause {
+    display: none;
+  }
+  .pause[aria-pressed="true"] .i-play {
+    display: block;
+  }
+  .drift {
+    position: relative;
+    height: 720px;
+    margin-top: 24px;
+    perspective: 1400px;
+    overflow: hidden;
+  }
+  .plane {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    transform: rotateX(42deg) rotateZ(-14deg) scale(1.25);
+    transform-origin: 50% 40%;
+  }
+  .dcol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: drift-up var(--drift-up) linear infinite;
+  }
+  .dcol.down {
+    animation-name: drift-down;
+    animation-duration: var(--drift-down);
+  }
+  .drift.is-paused .dcol {
+    animation-play-state: paused;
+  }
+  .dcol img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #111926;
+  }
+  @keyframes drift-up {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @keyframes drift-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--night) 0%, transparent 22%, transparent 70%, var(--night) 100%);
+    pointer-events: none;
+  }
+  @media (max-width: 720px) {
+    .drift {
+      height: 520px;
+    }
+    .plane {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dcol:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  .morep {
+    padding-block: 120px;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .chroma-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 32px 20px;
+  }
+  .chroma {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #0b1220;
+    margin-bottom: 12px;
+  }
+  .chroma img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gray {
+    filter: grayscale(1) brightness(0.7);
+  }
+  .color {
+    --spot: radial-gradient(circle 170px at var(--x, 50%) var(--y, 50%), #000 0 40%, transparent 75%);
+    -webkit-mask-image: var(--spot);
+    mask-image: var(--spot);
+    opacity: 0;
+    transition: opacity var(--dur-hover);
+  }
+  .chroma:hover .color {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .color {
+      -webkit-mask-image: none;
+      mask-image: none;
+      opacity: 1;
+    }
+  }
+  .cap {
+    font-size: 15px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dcol,
+    .dcol.down {
+      animation: none;
+    }
+    .pause {
+      display: none;
+    }
+    .color {
+      transition: none;
+    }
+  }
+</style>

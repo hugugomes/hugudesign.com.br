@@ -12,6 +12,16 @@
   --enter-y: 8px;
   --enter-blur: 4px;
   --stagger: 70ms;
+
+  /* Home v2 (Jhey no hero e no CTA, Jakub no resto). */
+  --ease-hero: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-rise: 500ms;
+  --dur-hover: 300ms;
+  --dur-expand: 450ms;
+  --rise-step: 40ms;
+  --hover-lift: -4px;
+  --drift-up: 40s;
+  --drift-down: 48s;
 }
 
 /* Entrada: opacidade + translateY + blur, com stagger via --i. */
@@ -86,7 +96,9 @@
 
 @supports (animation-timeline: view()) {
   .rv {
-    animation: reveal linear both;
+    animation-name: reveal;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 0% cover 24%;
   }
