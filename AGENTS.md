@@ -85,7 +85,7 @@ Contrato de arquitetura:
 - **Catholicum:** todo trabalho leva o crédito "Catholicum Studio". Entram só Colégio São Gonçalo e Brasão Sacerdotal, com os desdobramentos Santuário N. Sra. das Neves, Paróquia São Domingos de Gusmão e Pe. Nazareno. N. Sra. da Saúde fica fora.
 - **Repositório público:** qualquer imagem commitada fica visível, mesmo com a flag desligada. Trabalho de cliente novo só entra depois da autorização.
 - **Novo case:** um arquivo YAML em `src/i18n/projetos/` (textos em PT/EN/ES) e as imagens em `src/assets/projetos/`.
-- **Currículo:** os textos ficam em `src/i18n/cv.ts`. Mudou o texto, rode `npm run build && npm run cv:pdf` para refazer os PDFs de `public/cv/`.
+- **Currículo:** fica fora da home, da página de links, do sitemap e do Google (`noindex`); só abre por link direto. Os textos ficam em `src/i18n/cv.ts`. Mudou o texto, rode `npm run build && npm run cv:pdf` para refazer os PDFs de `public/cv/`.
 - **Simpósio TEA-GV:** case publicado em `/projetos/tea-gv/` (flag `SHOW_TEAGV`, aprovado pela cliente em 21/11/2026). As imagens são a versão de portfólio, com valores das cotas e contatos desfocados: nunca troque por versões sem desfoque. O antigo `/tea-gv/` (prévia) redireciona para o case.
 - O **Pitch CMAC** nunca entra no site.
 - Imagens: WebP ou AVIF, no máximo 2400px, e menos de 3 MB por página.

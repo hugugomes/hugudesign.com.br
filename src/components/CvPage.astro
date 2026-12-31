@@ -22,7 +22,7 @@ const { lang } = Astro.props;
 const t = cvText[lang];
 ---
 
-<Base title={t.title} description={t.description} lang={HTML_LANG[lang]} alternates={alternates("cv")}>
+<Base title={t.title} description={t.description} lang={HTML_LANG[lang]} alternates={alternates("cv")} noindex>
   <div class="cv">
     <div class="screen"><SiteNav lang={lang} path="cv" /></div>
     <main>

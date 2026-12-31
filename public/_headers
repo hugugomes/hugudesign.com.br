@@ -13,3 +13,11 @@
 # Cartão de contato da /links: abre direto na agenda do celular.
 /hugu-gomes.vcf
   Content-Type: text/vcard; charset=utf-8
+
+# Currículo: só por link direto, fora dos buscadores.
+/cv/*
+  X-Robots-Tag: noindex
+/en/cv/*
+  X-Robots-Tag: noindex
+/es/cv/*
+  X-Robots-Tag: noindex
