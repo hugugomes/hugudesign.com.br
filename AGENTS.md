@@ -81,6 +81,7 @@ Contrato de arquitetura:
 
 ## 7. Conteúdo e restrições
 
+- **Home, seleção de trabalhos:** carrosséis (`RAILS`), eventos (`EVENTS`) e palestras (`TALKS`) ficam em `src/config/home.ts` e os textos em `src/i18n/home.ts`. Eventos e palestras seguem a flag `castro`.
 - **Catholicum** e **Congresso Espectro / Grupo Empresarial Castro** estão liberados (o Hugu tem a autorização) e ficam atrás de `PROJECT_FLAGS` em `src/config/flags.ts`: para tirar do ar, é só desligar a flag.
 - **Catholicum:** todo trabalho leva o crédito "Catholicum Studio". Entram só Colégio São Gonçalo e Brasão Sacerdotal, com os desdobramentos Santuário N. Sra. das Neves, Paróquia São Domingos de Gusmão e Pe. Nazareno. N. Sra. da Saúde fica fora.
 - **Repositório público:** qualquer imagem commitada fica visível, mesmo com a flag desligada. Trabalho de cliente novo só entra depois da autorização.

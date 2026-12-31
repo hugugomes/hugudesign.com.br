@@ -1,0 +1,157 @@
+---
+import { getImage } from "astro:assets";
+/** 7 · Estáticos: bento grid com todas as peças; o clique amplia no lightbox. */
+import { STATICS } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import Img from "../Img.astro";
+import Lightbox from "../Lightbox.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+
+const statics = await Promise.all(
+  STATICS.map(async (s, i) => ({
+    ...s,
+    caption: `${t.staticItem} ${String(i + 1).padStart(2, "0")}`,
+    full: (await getImage({ src: homeImage(s.id), width: 1080, format: "webp" })).src,
+    sizes: s.big ? "(max-width: 720px) 44vw, 430px" : "(max-width: 720px) 30vw, 210px",
+  })),
+);
+---
+
+<section class="sec stk statics">
+  <div class="wrap stack">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.staticsLabel}</p>
+        <h2 class="h2 h2-sm">{t.staticsTitle}</h2>
+      </div>
+      <span class="hint">{t.staticsHint}</span>
+    </div>
+    <ul class="bento" data-gallery data-title={t.staticsName} data-orient="portrait">
+      {
+        statics.map((s) => (
+          <li class:list={["cell", { big: s.big }]}>
+            <button type="button" class="piece" data-full={s.full} data-caption={s.caption} aria-label={`${t.zoom}: ${s.caption}`}>
+              <Img src={homeImage(s.id)} alt="" ratio="4 / 5" widths={[360, 480, 860]} sizes={s.sizes} quality={70} />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<Lightbox labels={t.lb} />
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .hint {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .bento {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 16px;
+  }
+  .cell {
+    position: relative;
+    aspect-ratio: 4 / 5;
+  }
+  /* As grandes têm lugar marcado; as outras preenchem o resto sem deixar buraco. */
+  .cell.big {
+    aspect-ratio: auto;
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+  .cell.big ~ .big {
+    grid-column: 5 / span 2;
+    grid-row: 2 / span 2;
+  }
+  .cell.big ~ .big ~ .big {
+    grid-column: 2 / span 2;
+    grid-row: 3 / span 2;
+  }
+  .piece {
+    all: unset;
+    position: absolute;
+    inset: 0;
+    cursor: zoom-in;
+    border-radius: 10px;
+    overflow: hidden;
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      box-shadow var(--dur-hover);
+  }
+  .piece :global(.img) {
+    height: 100%;
+  }
+  .piece :global(img) {
+    transition:
+      opacity var(--dur-enter) var(--ease-out),
+      transform var(--dur-expand) var(--ease-out);
+  }
+  .piece:hover {
+    transform: translateY(var(--hover-lift));
+    box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.55);
+  }
+  .piece:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .piece:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1000px) {
+    .bento {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .cell.big ~ .big {
+      grid-column: 3 / span 2;
+      grid-row: 3 / span 2;
+    }
+    .cell.big ~ .big ~ .big {
+      grid-column: 1 / span 2;
+      grid-row: 5 / span 2;
+    }
+  }
+  /* Celular: duas colunas, com só a primeira peça grande. */
+  @media (max-width: 720px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cell.big {
+      aspect-ratio: 4 / 5;
+      grid-row: auto;
+    }
+    .cell.big ~ .big,
+    .cell.big ~ .big ~ .big {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .piece,
+    .piece :global(img) {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+---
+/** 6 · Carrosséis e capas: a capa abre a sequência inteira, com barra de progresso. */
+import { RAILS } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import Img from "../Img.astro";
+import { homeImage } from "./images";
+import RailPanel from "./RailPanel.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+const rails = RAILS.map((r) => {
+  const [title, client] = t.rails[r.key];
+  const wide = r.ratio === "16 / 9";
+  const unit = "covers" in r ? t.coversUnit : t.slides;
+  const cover = "cover" in r ? r.cover : r.slides[0];
+  return { ...r, cover, id: `rail-${r.key}`, title, client, wide, unit };
+});
+---
+
+<section class="sec is-soft stk rails">
+  <div class="wrap stack">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.railsLabel}</p>
+        <h2 class="h2">{t.railsTitle}</h2>
+      </div>
+    </div>
+
+    {rails.map((r) => <RailPanel lang={lang} id={r.id} title={r.title} sub={r.client} ratio={r.ratio} wide={r.wide} slides={r.slides} />)}
+
+    <ul class="covers">
+      {
+        rails.map((r) => (
+          <li>
+            <button type="button" class="cover-btn" aria-expanded="false" aria-controls={r.id} data-rail-open>
+              <span class="cover">
+                <Img src={homeImage(r.cover)} alt="" ratio="4 / 5" widths={[240, 480]} sizes="(max-width: 720px) 42vw, 250px" quality={70} />
+              </span>
+              <span class="cover-cap">
+                <strong>{r.title}</strong>
+                <br />
+                <span class="muted">{r.client} · {r.slides.length} {r.unit}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .muted {
+    color: var(--muted);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .covers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(190px, 42%), 1fr));
+    gap: 28px 20px;
+    align-items: start;
+  }
+  .cover-btn {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .cover-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  .cover {
+    display: block;
+    border-radius: 6px;
+    overflow: hidden;
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      box-shadow var(--dur-hover);
+  }
+  .cover-btn:hover .cover {
+    transform: translateY(var(--hover-lift));
+    box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.45);
+  }
+  .cover-btn[aria-expanded="true"] .cover {
+    outline: 2px solid var(--accent);
+  }
+  .cover-cap {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 1000px) {
+    .covers {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover {
+      transition: none;
+    }
+  }
+</style>

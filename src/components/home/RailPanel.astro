@@ -1,0 +1,163 @@
+---
+/**
+ * Painel de uma sequência (carrossel, evento ou palestra): trilho com barra de
+ * progresso e contador. Abre pela capa com `aria-controls={id}` (src/scripts/home.ts).
+ */
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import Img from "../Img.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+  id: string;
+  title: string;
+  sub: string;
+  /** Proporção das lâminas, ex.: "4 / 5". */
+  ratio: string;
+  /** Lâminas deitadas (slides e thumbs) ganham um trilho mais largo. */
+  wide?: boolean;
+  slides: readonly string[];
+}
+
+const { lang, id, title, sub, ratio, wide = false, slides } = Astro.props;
+const t = homeText[lang];
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<div class="panel" id={id} hidden data-rail-panel>
+  <div class="panel-head">
+    <div class="panel-title">
+      <strong class="serif">{title}</strong>
+      <span class="eyebrow">{sub}</span>
+    </div>
+    <div class="panel-tools">
+      <span class="count" data-rail-count aria-live="polite">01 / {pad(slides.length)}</span>
+      <button type="button" class="close" aria-label={t.closeRail} data-rail-close>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" fill="none"></path></svg>
+      </button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><span data-rail-bar style={`transform: scaleX(${(1 / slides.length).toFixed(3)})`}></span></div>
+  <ul class:list={["rail", { wide }]} tabindex="0" aria-label={title} data-rail data-total={slides.length}>
+    {
+      slides.map((slide, k) => (
+        <li class="slide">
+          <Img
+            src={homeImage(slide)}
+            alt={`${title}, ${t.slide} ${k + 1}`}
+            ratio={ratio}
+            widths={wide ? [480, 720, 1280] : [340, 680]}
+            sizes={wide ? "(max-width: 720px) 84vw, 640px" : "340px"}
+            fit="contain"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: expand var(--dur-expand) var(--ease-out) both;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  @keyframes expand {
+    from {
+      clip-path: inset(0 70% 0 0 round 8px);
+      opacity: 0.4;
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 8px);
+      opacity: 1;
+    }
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .panel-title {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .panel-title strong {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .panel-tools {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .count {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+  .close {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bar {
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform-origin: left;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .rail {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 12px;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+  .slide {
+    flex: 0 0 min(340px, 78vw);
+    scroll-snap-align: start;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .wide .slide {
+    flex-basis: min(640px, 84vw);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bar span {
+      transition: none;
+    }
+    .panel {
+      animation: none;
+    }
+  }
+</style>
