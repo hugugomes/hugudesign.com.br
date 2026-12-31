@@ -16,6 +16,8 @@ interface Props {
   sizes?: string;
   fit?: "cover" | "contain";
   eager?: boolean;
+  /** Qualidade do arquivo (miniaturas aguentam menos). */
+  quality?: number;
   class?: string;
 }
 
@@ -27,6 +29,7 @@ const {
   sizes = "(max-width: 720px) 92vw, 640px",
   fit = "cover",
   eager = false,
+  quality = 75,
   class: className,
 } = Astro.props;
 
@@ -44,6 +47,7 @@ const finalWidths = usable.length > 0 ? usable : [src.width];
     alt={alt}
     widths={finalWidths}
     sizes={sizes}
+    quality={quality}
     loading={eager ? "eager" : "lazy"}
     decoding="async"
     fetchpriority={eager ? "high" : undefined}

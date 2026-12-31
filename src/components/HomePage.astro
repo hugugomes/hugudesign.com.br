@@ -3,6 +3,7 @@
  * Home v2 nos três idiomas (issues #9, #10 e #11), a partir do canvas "Home v2"
  * aprovado pelo Hugu em 14/12/2026. Uma seção = um efeito principal.
  */
+import { PROJECT_FLAGS } from "../config/flags";
 import { homeText } from "../i18n/home";
 import { HTML_LANG, type Lang } from "../i18n/ui";
 import Base from "../layouts/Base.astro";
@@ -10,10 +11,14 @@ import { alternates } from "../lib/i18n";
 import { personJsonLd } from "../lib/structured-data";
 import "../styles/home.css";
 import Closing from "./home/Closing.astro";
+import Coverage from "./home/Coverage.astro";
 import Hero from "./home/Hero.astro";
 import Intro from "./home/Intro.astro";
+import Rails from "./home/Rails.astro";
 import Services from "./home/Services.astro";
 import Showcase from "./home/Showcase.astro";
+import Statics from "./home/Statics.astro";
+import Talks from "./home/Talks.astro";
 import Work from "./home/Work.astro";
 import SiteNav from "./SiteNav.astro";
 
@@ -33,6 +38,10 @@ const t = homeText[lang];
     <Hero lang={lang} />
     <Intro lang={lang} />
     <Work lang={lang} />
+    <Rails lang={lang} />
+    {PROJECT_FLAGS.castro && <Coverage lang={lang} />}
+    {PROJECT_FLAGS.castro && <Talks lang={lang} />}
+    <Statics lang={lang} />
     <Showcase lang={lang} />
     <Services lang={lang} />
     <Closing lang={lang} />
