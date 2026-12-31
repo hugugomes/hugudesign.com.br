@@ -69,16 +69,40 @@ test.describe("home", () => {
   test("capa de carrossel abre o trilho e Esc fecha", async ({ page }) => {
     await page.goto("/");
     const cover = page.locator("[data-rail-open]").first();
-    const panel = page.locator("#rail-ricardo");
+    const panel = page.locator("#rail-sobral");
     await expect(panel).toBeHidden();
     await cover.click();
     await expect(cover).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
-    await expect(panel.locator("[data-rail-count]")).toHaveText("01 / 03");
+    await expect(panel.locator("[data-rail-count]")).toHaveText("01 / 06");
     await page.keyboard.press("Escape");
     await expect(panel).toBeHidden();
     await expect(cover).toHaveAttribute("aria-expanded", "false");
     await expect(cover).toBeFocused();
+  });
+
+  test("evento e palestra abrem as peças, uma sequência por vez", async ({ page }) => {
+    await page.goto("/");
+    const event = page.getByRole("button", { name: /Congresso Gaúcho.*Junho/ });
+    await event.click();
+    await expect(page.locator("#evento-gaucho")).toBeVisible();
+    const talk = page.getByRole("button", { name: /Dra. Tamiris Mariano/ });
+    await talk.click();
+    await expect(page.locator("#palestra-tamiris")).toBeVisible();
+    await expect(page.locator("#evento-gaucho")).toBeHidden();
+    await expect(event).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("todas as capas abrem um painel que existe", async ({ page }) => {
+    await page.goto("/");
+    const missing = await page
+      .locator("[data-rail-open]")
+      .evaluateAll((els) =>
+        els
+          .map((el) => el.getAttribute("aria-controls") ?? "")
+          .filter((id) => !document.getElementById(id)),
+      );
+    expect(missing).toEqual([]);
   });
 
   test("estático abre no lightbox", async ({ page }) => {

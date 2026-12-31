@@ -10,7 +10,7 @@ export const HERO_WALL = [
   "18a5d53192f9f73de1266ee561ecbeef",
   "252a3afb781090fe82934c62b1ac4324",
   "cacae04200ccb4864057b82c47864418",
-  "0c6b9d08206dcb36817635b758a66520",
+  "evento-espectro-2",
   "01f597092797f4bd1b569bb7acbafe5f",
   "7c210ffc376a2613df4d01a063921967",
   "24f077b23a437201430319e2739105e7",
@@ -22,10 +22,10 @@ export const HERO_WALL = [
   "9f76cc8a6df6db6842f4c4f15eb2eaf5",
   "dad48dcb14cab4f0cee0ebff672d98c6",
   "18b40238035806ce9d11e1cb0c4c72b6",
-  "1d27afc46d663148e8d64cdf65d2bda7",
+  "sobral-1",
   "7e5c26ce55ab589a7642de2c46ca87a6",
-  "97487d8758aceb7258e5643e425fcdb1",
-  "5ba18b1d8775afba19f8efd3786ba762",
+  "claudio-1",
+  "evento-thiago-1",
   "d1ef4df00fea8e90e0cb5681450cc286",
 ] as const;
 
@@ -58,16 +58,31 @@ export const WORK_SMALL = [
   { key: "valorize", img: "0fb07efe5243be38922eb16668d65c5d", year: "2025" },
 ] as const;
 
-/** Carrosséis: a capa abre um trilho com todas as lâminas. */
+/** Carrosséis (`covers`: seleção de capas do cliente): a capa abre um trilho com tudo. */
 export const RAILS = [
   {
-    key: "ricardo",
-    ratio: "3 / 4",
-    slides: [
-      "24f077b23a437201430319e2739105e7",
-      "93378820cd1631a7a73fb7c839f95c7a",
-      "b560e840bc2f9a0ae613645a75d3ee6f",
-    ],
+    key: "sobral",
+    ratio: "4 / 5",
+    slides: ["sobral-1", "sobral-2", "sobral-3", "sobral-4", "sobral-5", "sobral-6"],
+  },
+  {
+    key: "claudio",
+    ratio: "4 / 5",
+    covers: true,
+    slides: ["claudio-1", "claudio-2", "claudio-3", "claudio-4", "claudio-5"],
+  },
+  {
+    key: "anateresa",
+    ratio: "4 / 5",
+    covers: true,
+    slides: ["anateresa-1", "anateresa-2", "anateresa-3", "anateresa-4", "anateresa-5"],
+  },
+  {
+    key: "jorge",
+    ratio: "16 / 9",
+    cover: "jorge-capa",
+    covers: true,
+    slides: ["jorge-1", "jorge-2", "jorge-3", "jorge-4", "jorge-5"],
   },
   {
     key: "ana",
@@ -82,17 +97,25 @@ export const RAILS = [
     ],
   },
   {
-    key: "compromisso",
+    key: "ricardo",
     ratio: "3 / 4",
     slides: [
-      "1d27afc46d663148e8d64cdf65d2bda7",
-      "b5b7680d62c8d84e71258298ba2af9a8",
-      "92cb931cb27032d132f1320a99b0b615",
-      "2b17b7006d5288adcdebc735fb51fab0",
-      "f0344645cc0c4287a0e66720560e63dc",
-      "ef30bb71727a0fb6f4759b60dc772926",
-      "3279942375af9fa9619acabb4b57ec97",
-      "f1e3d31b26624add982797e1268faa2d",
+      "24f077b23a437201430319e2739105e7",
+      "93378820cd1631a7a73fb7c839f95c7a",
+      "b560e840bc2f9a0ae613645a75d3ee6f",
+    ],
+  },
+  {
+    key: "trissomia",
+    ratio: "3 / 4",
+    slides: [
+      "275717c4103c97f7052896bdf30fdaf0",
+      "9f1aaa67b4a254aa417bd513d828300b",
+      "5273b4f2152f6de374ff7f0eeebdbf48",
+      "6c8e12e63344db02cf780a61155ca560",
+      "9c87f06a7c379d88d10c1135ad3f878e",
+      "8069b90cd59dbf02cfb673aa82f0ef63",
+      "231c7793c98976d3f1ccb3fc7b1089b8",
     ],
   },
   {
@@ -120,19 +143,6 @@ export const RAILS = [
     ],
   },
   {
-    key: "trissomia",
-    ratio: "3 / 4",
-    slides: [
-      "275717c4103c97f7052896bdf30fdaf0",
-      "9f1aaa67b4a254aa417bd513d828300b",
-      "5273b4f2152f6de374ff7f0eeebdbf48",
-      "6c8e12e63344db02cf780a61155ca560",
-      "9c87f06a7c379d88d10c1135ad3f878e",
-      "8069b90cd59dbf02cfb673aa82f0ef63",
-      "231c7793c98976d3f1ccb3fc7b1089b8",
-    ],
-  },
-  {
     key: "superdotacao",
     ratio: "3 / 4",
     slides: [
@@ -144,67 +154,28 @@ export const RAILS = [
       "56d35cf529d3f6cfa96ff2071dd6c59a",
     ],
   },
-  {
-    key: "tdah",
-    ratio: "3 / 4",
-    slides: [
-      "42872eae459bcc63f3f1d4a78d18bf16",
-      "0af6890e9022d37903622d1a23b5810f",
-      "55c7828da8f4b1542da65e7d747e7cc7",
-      "27d117a05db00a93c50b47f610f2db6e",
-      "ce9a7947520f5199d62a3a52d44c77a8",
-      "78f5509ba800393e1f827a6a8dc0a11a",
-    ],
-  },
-  {
-    key: "mapa",
-    ratio: "3 / 4",
-    slides: [
-      "4097fecca64edf5124785142be33e1d1",
-      "9f3f6dc914228126f7d5a0a25ffa0a73",
-      "602ccd2e91159974fc0ed4dbd4237e28",
-      "b1ea6b1405046215613297f41f5e22c2",
-      "0bb1a8ccd5b8a66097f6c3e595b1cd54",
-      "8a7dd7716f6664299de0175504a44668",
-    ],
-  },
-  {
-    key: "tudo",
-    ratio: "4 / 5",
-    slides: [
-      "6e3cf2df04bc30487070f16fa679959d",
-      "6967864c1c1ff60ce9cbc6838c2e3046",
-      "e67042019b8ee41946b632a82568cc29",
-      "4e52674ef4c6145235b887b2ff471b05",
-      "a36d8588fe69bd67fbda76aa61f9ba27",
-      "df74fbbd3b9784fda1cb5272fbd10adf",
-    ],
-  },
 ] as const;
 
 /** Estáticos (4 : 5), abrem no lightbox. */
 export const STATICS = [
-  "0c6b9d08206dcb36817635b758a66520",
-  "61324a6505e06ce21665a6dd6dd43333",
-  "3476eecdc5e294a9889f51051071c27b",
-  "b229eb7531b6d0de0830c4e79a49ea45",
-  "182524a6b26c555e7ba8d439dd13e038",
-  "18b40238035806ce9d11e1cb0c4c72b6",
+  "peca-teresinha",
+  "peca-sopra",
+  "peca-habemus",
+  "peca-brand-1",
+  "peca-brand-3",
+  "peca-agostinho",
+  "peca-brand-5",
   "1d27afc46d663148e8d64cdf65d2bda7",
-  "7e5c26ce55ab589a7642de2c46ca87a6",
-  "97487d8758aceb7258e5643e425fcdb1",
-  "275717c4103c97f7052896bdf30fdaf0",
-  "96f17f969f89f45e090dbd2ce7165eea",
+  "peca-brand-2",
+  "peca-brand-4",
   "42872eae459bcc63f3f1d4a78d18bf16",
   "4097fecca64edf5124785142be33e1d1",
   "6e3cf2df04bc30487070f16fa679959d",
-  "24f077b23a437201430319e2739105e7",
-  "d1ef4df00fea8e90e0cb5681450cc286",
   "92403d1d3572795af61294d54ad1f820",
-  "7d59d1138f3312f0e5ac4647037693f9",
+  "0c6b9d08206dcb36817635b758a66520",
 ] as const;
 
-/** Cobertura de eventos (CMAC e Congresso INA 2026): parede em perspectiva. */
+/** Cobertura de eventos (CMAC, Congresso INA e Congresso Espectro 2026): parede em perspectiva. */
 export const COVERAGE = [
   "52419eecfe2bb3f4ce4122e20ceafe1b",
   "59931065801ae9a28b5460f21c1f3654",
@@ -231,11 +202,102 @@ export const COVERAGE = [
   "432d4168d30d3fd9b19341ccee4d4795",
   "7de97ab02e3faf17b5baac0ec1999d95",
   "4eb700cfa9c4a047c34e8543f876c214",
-  "d461a20e4479180d4b8711c8a363658c",
-  "78252616486f6e307dc9183fed605c3e",
-  "a5bc3a9a33798ffe26d2a801a632e70d",
-  "9b7dab4987f94b680f167aa901259997",
-  "f5145f072f854723033cb907445d340e",
+  "evento-espectro-1",
+  "evento-espectro-2",
+  "evento-cina2-1",
+  "evento-espectro-4",
+  "evento-espectro-3",
+] as const;
+
+/** Peças por evento: a capa abre o trilho daquele evento. */
+export const EVENTS = [
+  {
+    key: "espectro",
+    ratio: "3 / 4",
+    cover: "evento-espectro-1",
+    slides: [
+      "evento-espectro-1",
+      "evento-espectro-2",
+      "evento-espectro-3",
+      "evento-espectro-4",
+      "evento-espectro-5",
+      "evento-espectro-6",
+      "evento-espectro-7",
+      "evento-espectro-8",
+    ],
+  },
+  {
+    key: "thiago",
+    ratio: "3 / 4",
+    cover: "evento-thiago-1",
+    slides: [
+      "evento-thiago-1",
+      "evento-thiago-2",
+      "evento-thiago-3",
+      "evento-thiago-4",
+      "evento-thiago-5",
+      "evento-thiago-6",
+      "evento-thiago-7",
+      "evento-thiago-8",
+    ],
+  },
+  {
+    key: "cina2",
+    ratio: "3 / 4",
+    cover: "evento-cina2-1",
+    slides: [
+      "evento-cina2-1",
+      "evento-cina2-2",
+      "evento-cina2-3",
+      "evento-cina2-4",
+      "evento-cina2-5",
+    ],
+  },
+  {
+    key: "cina1",
+    ratio: "4 / 5",
+    cover: "evento-cina1-1",
+    slides: [
+      "evento-cina1-1",
+      "e15ae9c6870831853eb0a67af8e556b3",
+      "evento-cina1-2",
+      "evento-cina1-3",
+      "evento-cina1-4",
+      "b6421a46c3f8b5213962d52feb358437",
+    ],
+  },
+  {
+    key: "cmac",
+    ratio: "3 / 4",
+    cover: "a74ab091142099a71fe09d96c53f1b1f",
+    slides: [
+      "a74ab091142099a71fe09d96c53f1b1f",
+      "52419eecfe2bb3f4ce4122e20ceafe1b",
+      "59931065801ae9a28b5460f21c1f3654",
+      "6865953f087b8f8bb2a84ca648dcacc7",
+      "2d1bc6152b5fdf12c63833011b461531",
+      "cf07677c8ae4cee2b8f2486327f6e2a7",
+      "9efe09b6125a1d79f3eff59af9bb8a22",
+      "1583e2eb2f0f0436f72f241a565cd9c7",
+    ],
+  },
+  {
+    key: "gaucho",
+    ratio: "16 / 9",
+    cover: "evento-gaucho-capa",
+    slides: ["evento-gaucho-1", "evento-gaucho-2", "evento-gaucho-3", "evento-gaucho-4"],
+  },
+] as const;
+
+/** Slides de palestra: imagens em src/assets/home/palestra-<key>-<n>.webp. */
+export const TALKS = [
+  { key: "tamiris", ratio: "16 / 9", count: 6 },
+  { key: "jean", ratio: "16 / 9", count: 6 },
+  { key: "maria", ratio: "2 / 1", count: 6 },
+  { key: "alexandra", ratio: "16 / 9", count: 6 },
+  { key: "camila", ratio: "16 / 9", count: 6 },
+  { key: "lais", ratio: "16 / 9", count: 5 },
+  { key: "maia", ratio: "16 / 9", count: 5 },
 ] as const;
 
 /** Mais projetos: cinza que ganha cor sob o cursor. */

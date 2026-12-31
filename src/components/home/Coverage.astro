@@ -1,0 +1,278 @@
+---
+import { getImage } from "astro:assets";
+/**
+ * 8 · Cobertura de eventos: parede infinita em perspectiva (com pausa; para fora da
+ * tela) e, embaixo, os eventos. Cada capa abre as peças daquele evento.
+ */
+import { COVERAGE, EVENTS } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import Img from "../Img.astro";
+import { homeImage } from "./images";
+import RailPanel from "./RailPanel.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+
+const tiles = await Promise.all(
+  COVERAGE.map((id) => getImage({ src: homeImage(id), width: 320, format: "webp", quality: 60 })),
+);
+const cols = [0, 1, 2, 3, 4].map((k) => tiles.filter((_, i) => i % 5 === k));
+
+const events = EVENTS.map((e) => {
+  const [name, when] = t.events[e.key];
+  return { ...e, id: `evento-${e.key}`, name, when, wide: e.ratio === "16 / 9" };
+});
+---
+
+<section class="sec is-night stk coverage">
+  <div class="wrap sec-head">
+    <div>
+      <p class="eyebrow">{t.coverageLabel}</p>
+      <h2 class="h2">{t.coverageTitle}</h2>
+      <p class="lede">{t.coverageText}</p>
+    </div>
+    <button type="button" class="pause" aria-pressed="false" aria-label={t.coveragePause} data-drift-toggle>
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"></path></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"></path></svg>
+    </button>
+  </div>
+  <div class="drift" aria-hidden="true" data-drift>
+    <div class="plane">
+      {
+        cols.map((col, k) => (
+          <div class:list={["dcol", { down: k % 2 === 1 }]}>
+            {[...col, ...col].map((img) => (
+              <img src={img.src} alt="" width="320" height="400" loading="lazy" decoding="async" />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+    <div class="fade"></div>
+  </div>
+
+  <div class="wrap events">
+    {events.map((e) => <RailPanel lang={lang} id={e.id} title={e.name} sub={e.when} ratio={e.ratio} wide={e.wide} slides={e.slides} />)}
+    <ul class="event-grid">
+      {
+        events.map((e) => (
+          <li>
+            <button type="button" class="event" aria-expanded="false" aria-controls={e.id} data-rail-open>
+              <Img src={homeImage(e.cover)} alt="" ratio="4 / 5" widths={[320, 480, 860]} sizes="(max-width: 720px) 40vw, 420px" />
+              <span class="veil" aria-hidden="true"></span>
+              <span class="event-cap">
+                <strong>{e.name}</strong>
+                <span class="when">{e.when} · {e.slides.length} {t.pieces}</span>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .coverage {
+    padding: 120px 0 0;
+    overflow: hidden;
+  }
+  .coverage .sec-head {
+    padding: 0 var(--gutter);
+    position: relative;
+    z-index: 2;
+  }
+  .lede {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--deep-muted);
+  }
+  .pause {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid rgb(238 241 245 / 0.22);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pause .i-play,
+  .pause[aria-pressed="true"] .i-pause {
+    display: none;
+  }
+  .pause[aria-pressed="true"] .i-play {
+    display: block;
+  }
+  .drift {
+    position: relative;
+    height: 720px;
+    margin-top: 24px;
+    perspective: 1400px;
+    overflow: hidden;
+  }
+  .plane {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    transform: rotateX(42deg) rotateZ(-14deg) scale(1.25);
+    transform-origin: 50% 40%;
+  }
+  .dcol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    animation: drift-up var(--drift-up) linear infinite;
+  }
+  .dcol.down {
+    animation-name: drift-down;
+    animation-duration: var(--drift-down);
+  }
+  .drift.is-paused .dcol {
+    animation-play-state: paused;
+  }
+  .dcol img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #111926;
+  }
+  @keyframes drift-up {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @keyframes drift-down {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--night) 0%, transparent 22%, transparent 70%, var(--night) 100%);
+    pointer-events: none;
+  }
+  @media (max-width: 720px) {
+    .drift {
+      height: 520px;
+    }
+    .plane {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dcol:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  .events {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 24px var(--gutter) 130px;
+    --card: var(--deep);
+    --fg: var(--night-ink);
+  }
+  .event-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .event {
+    all: unset;
+    box-sizing: border-box;
+    cursor: pointer;
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .event :global(img) {
+    transition: transform var(--dur-expand) var(--ease-out);
+  }
+  .event:hover :global(img) {
+    transform: scale(1.04);
+  }
+  .event:focus-visible,
+  .event[aria-expanded="true"] {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .veil {
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(180deg, transparent, rgb(7 11 18 / 0.86) 58%, var(--night));
+  }
+  .event-cap {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .event-cap strong {
+    font-size: clamp(18px, 2vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .when {
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--night-muted);
+  }
+  @media (max-width: 720px) {
+    .event-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 14px;
+      align-items: start;
+    }
+    /* No celular a legenda desce: o texto não briga com a arte. */
+    .event {
+      border-radius: 0;
+      overflow: visible;
+    }
+    .event :global(.img) {
+      border-radius: 8px;
+    }
+    .veil {
+      display: none;
+    }
+    .event-cap {
+      position: static;
+      padding: 12px 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dcol,
+    .dcol.down {
+      animation: none;
+    }
+    .pause {
+      display: none;
+    }
+    .event :global(img) {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import { getImage } from "astro:assets";
+/** Estáticos: uma peça por vez, ampliada no lightbox. */
+import { STATICS } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import Lightbox from "../Lightbox.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const statics = await Promise.all(
+  STATICS.map(async (id, i) => ({
+    id,
+    caption: `${t.staticItem} ${pad(i + 1)}`,
+    full: (await getImage({ src: homeImage(id), width: 1080, format: "webp" })).src,
+    thumb: (await getImage({ src: homeImage(id), width: 240, format: "webp" })).src,
+  })),
+);
+---
+
+<section class="sec stk statics">
+  <div class="wrap stack-sm">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.staticsLabel}</p>
+        <h2 class="h2 h2-sm">{t.staticsTitle}</h2>
+      </div>
+      <span class="muted hint">{t.staticsHint}</span>
+    </div>
+    <ul class="minis" data-gallery data-title={t.staticsName} data-orient="portrait">
+      {
+        statics.map((s) => (
+          <li>
+            <button type="button" class="mini" data-full={s.full} data-caption={s.caption} aria-label={`${t.zoom}: ${s.caption}`}>
+              <img src={s.thumb} alt="" width="120" height="150" loading="lazy" decoding="async" />
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<Lightbox labels={t.lb} />
+
+<style>
+  .muted {
+    color: var(--muted);
+  }
+  .statics {
+    padding-block: 120px;
+  }
+  .hint {
+    font-size: 14px;
+  }
+  .minis {
+    list-style: none;
+    margin: 0;
+    padding: 8px 2px 16px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .mini {
+    all: unset;
+    display: block;
+    cursor: zoom-in;
+    width: 120px;
+    aspect-ratio: 4 / 5;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--soft);
+    box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.4);
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  .mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mini:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .mini:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mini {
+      transition: none;
+    }
+  }
+</style>
