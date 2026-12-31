@@ -2,7 +2,7 @@
 /**
  * 5 · Portfólio: título que ganha peso perto do cursor e os projetos de identidade.
  */
-import { FEATURED, WORK_BIG, WORK_SMALL } from "../../config/home";
+import { FEATURED, WORK_BIG, WORK_TRIO } from "../../config/home";
 import { homeText } from "../../i18n/home";
 import type { Lang } from "../../i18n/ui";
 import { localizedPath } from "../../lib/i18n";
@@ -28,11 +28,7 @@ const big = WORK_BIG.map((p) => ({
   cat: t.projects[p.key][1],
   href: p.key === "teaGv" ? p.page : localizedPath(lang, p.page),
 }));
-const small = WORK_SMALL.map((p) => ({
-  ...p,
-  name: t.projects[p.key][0],
-  cat: t.projects[p.key][1],
-}));
+const [trioName, trioCat] = t.projects[WORK_TRIO.key];
 ---
 
 <section id="trabalhos" class="sec stk work">
@@ -83,19 +79,19 @@ const small = WORK_SMALL.map((p) => ({
       }
     </ul>
 
-    <ul class="cards cards-small">
-      {
-        small.map((p) => (
-          <li class="card">
-            <Img src={homeImage(p.img)} alt={p.name} ratio="3 / 4" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
-            <span class="cap">
-              <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
-              <span class="muted">{p.year}</span>
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    <figure class="trio">
+      <div class="trio-grid">
+        {
+          WORK_TRIO.slides.map((id, i) => (
+            <Img src={homeImage(id)} alt={`${trioName}, ${t.slide} ${i + 1}`} ratio="3 / 4" widths={[320, 480, 640, 1080]} sizes={i === 0 ? "(max-width: 720px) 62vw, 440px" : "(max-width: 720px) 36vw, 440px"} class="card-img" />
+          ))
+        }
+      </div>
+      <figcaption class="cap">
+        <span><strong>{trioName}</strong> <span class="muted">{trioCat}</span></span>
+        <span class="muted">{WORK_TRIO.year}</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -169,6 +165,22 @@ const small = WORK_SMALL.map((p) => ({
   }
   .cards-big {
     margin-bottom: 56px;
+  }
+  .trio {
+    margin: 0;
+  }
+  .trio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 720px) {
+    .trio-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .trio-grid > :global(:first-child) {
+      grid-column: 1 / -1;
+    }
   }
   .card {
     display: block;

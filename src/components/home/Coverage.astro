@@ -21,7 +21,13 @@ const t = homeText[lang];
 const tiles = await Promise.all(
   COVERAGE.map((id) => getImage({ src: homeImage(id), width: 320, format: "webp", quality: 60 })),
 );
-const cols = [0, 1, 2, 3, 4].map((k) => tiles.filter((_, i) => i % 5 === k));
+/* Doze colunas para a parede passar das duas bordas da tela. Depois da quinta, elas
+   repetem as primeiras em outra ordem, sem baixar imagem nova. */
+const cols = Array.from({ length: 12 }, (_, k) => {
+  const col = tiles.filter((_, i) => i % 5 === k % 5);
+  const turn = Math.floor(k / 5) * 2;
+  return [...col.slice(turn), ...col.slice(0, turn)];
+});
 
 const events = EVENTS.map((e) => {
   const [name, when] = t.events[e.key];
@@ -63,7 +69,7 @@ const events = EVENTS.map((e) => {
         events.map((e) => (
           <li>
             <button type="button" class="event" aria-expanded="false" aria-controls={e.id} data-rail-open>
-              <Img src={homeImage(e.cover)} alt="" ratio="4 / 5" widths={[320, 480, 860]} sizes="(max-width: 720px) 40vw, 420px" />
+              <Img src={homeImage(e.cover)} alt="" ratio="4 / 5" widths={[320, 480, 860]} sizes="(max-width: 720px) 40vw, 420px" quality={70} />
               <span class="veil" aria-hidden="true"></span>
               <span class="event-cap">
                 <strong>{e.name}</strong>
@@ -121,10 +127,12 @@ const events = EVENTS.map((e) => {
   }
   .plane {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 18px;
-    transform: rotateX(42deg) rotateZ(-14deg) scale(1.25);
-    transform-origin: 50% 40%;
+    width: 190%;
+    margin: -260px 0 0 -45%;
+    transform: rotateX(42deg) rotateZ(-14deg);
+    transform-origin: 50% 480px;
   }
   .dcol {
     display: flex;
@@ -166,14 +174,26 @@ const events = EVENTS.map((e) => {
     background: linear-gradient(180deg, var(--night) 0%, transparent 22%, transparent 70%, var(--night) 100%);
     pointer-events: none;
   }
+  @media (max-width: 1100px) {
+    .plane {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .dcol:nth-child(n + 9) {
+      display: none;
+    }
+  }
   @media (max-width: 720px) {
     .drift {
       height: 520px;
     }
     .plane {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      width: 260%;
+      margin: -220px 0 0 -80%;
     }
-    .dcol:nth-child(n + 4) {
+    .dcol:nth-child(4),
+    .dcol:nth-child(5) {
       display: none;
     }
   }

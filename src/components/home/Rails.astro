@@ -39,7 +39,7 @@ const rails = RAILS.map((r) => {
           <li>
             <button type="button" class="cover-btn" aria-expanded="false" aria-controls={r.id} data-rail-open>
               <span class="cover">
-                <Img src={homeImage(r.cover)} alt="" ratio="4 / 5" widths={[240, 480]} sizes="(max-width: 720px) 42vw, 240px" />
+                <Img src={homeImage(r.cover)} alt="" ratio="4 / 5" widths={[240, 480]} sizes="(max-width: 720px) 42vw, 250px" quality={70} />
               </span>
               <span class="cover-cap">
                 <strong>{r.title}</strong>

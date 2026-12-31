@@ -47,7 +47,7 @@ const more = await Promise.all(
       {
         more.map((m) => (
           <li>
-            <div class="chroma" data-chroma>
+            <div class:list={["chroma", { contain: "contain" in m }]} data-chroma>
               <img class="gray" src={m.img.src} srcset={m.img.srcSet.attribute} sizes={m.img.attributes.sizes} alt={m.name} loading="lazy" decoding="async" />
               <img class="color" src={m.img.src} srcset={m.img.srcSet.attribute} sizes={m.img.attributes.sizes} alt="" aria-hidden="true" loading="lazy" decoding="async" />
             </div>
@@ -84,12 +84,12 @@ const more = await Promise.all(
     background: #0b1220;
     margin-bottom: 12px;
   }
-  /* Cinco itens em três colunas: o primeiro ocupa duas. */
+  /* Sete itens em três colunas: o primeiro e o último ocupam duas. */
   @media (min-width: 1160px) {
-    .chroma-grid li:first-child {
+    .chroma-grid li:is(:first-child, :last-child) {
       grid-column: span 2;
     }
-    .chroma-grid li:first-child .chroma {
+    .chroma-grid li:is(:first-child, :last-child) .chroma {
       aspect-ratio: 8.15 / 3;
     }
   }
@@ -99,6 +99,10 @@ const more = await Promise.all(
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .contain img {
+    object-fit: contain;
+    padding: 24px;
   }
   .gray {
     filter: grayscale(1) brightness(0.7);

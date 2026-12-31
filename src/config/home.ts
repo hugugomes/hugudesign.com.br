@@ -44,19 +44,19 @@ export const WORK_BIG = [
   { key: "sala", img: "projetos/sala-frente", page: "/projetos/sala-de-descompressao/" },
   {
     key: "benfeitores",
-    img: "46f59f8451c5d776dd128ca0b098cce3",
+    img: "capa-benfeitores",
     page: "/projetos/benfeitores/",
   },
   { key: "gru", img: "18a5d53192f9f73de1266ee561ecbeef", page: "/projetos/gru-convention/" },
-  { key: "sitio", img: "f7d86a769aab1d0ce84dadf80595893a", page: "/projetos/sitio-vai-e-volta/" },
+  { key: "sitio", img: "capa-sitio", page: "/projetos/sitio-vai-e-volta/" },
 ] as const;
 
-/** Cards verticais (3 : 4). */
-export const WORK_SMALL = [
-  { key: "coroinhas", img: "3cbd9db95d55bcc64829310b6335cbea", year: "2024" },
-  { key: "anjos", img: "4d36a0e747cdc329f6fa6420cd462611", year: "2026" },
-  { key: "valorize", img: "0fb07efe5243be38922eb16668d65c5d", year: "2025" },
-] as const;
+/** Campanha que ocupa a fileira inteira: três lâminas (3 : 4) lado a lado. */
+export const WORK_TRIO = {
+  key: "anjos",
+  year: "2026",
+  slides: ["anjos-1", "anjos-2", "anjos-3"],
+} as const;
 
 /** Carrosséis (`covers`: seleção de capas do cliente): a capa abre um trilho com tudo. */
 export const RAILS = [
@@ -156,23 +156,23 @@ export const RAILS = [
   },
 ] as const;
 
-/** Estáticos (4 : 5), abrem no lightbox. */
+/** Estáticos em bento grid (`big` ocupa 2 × 2), abrem no lightbox. São 15 peças com 3 grandes: 24 casas, sem buraco. */
 export const STATICS = [
-  "peca-teresinha",
-  "peca-sopra",
-  "peca-habemus",
-  "peca-brand-1",
-  "peca-brand-3",
-  "peca-agostinho",
-  "peca-brand-5",
-  "1d27afc46d663148e8d64cdf65d2bda7",
-  "peca-brand-2",
-  "peca-brand-4",
-  "42872eae459bcc63f3f1d4a78d18bf16",
-  "4097fecca64edf5124785142be33e1d1",
-  "6e3cf2df04bc30487070f16fa679959d",
-  "92403d1d3572795af61294d54ad1f820",
-  "0c6b9d08206dcb36817635b758a66520",
+  { id: "peca-sopra", big: true },
+  { id: "peca-teresinha", big: false },
+  { id: "peca-brand-1", big: false },
+  { id: "peca-habemus", big: false },
+  { id: "4097fecca64edf5124785142be33e1d1", big: false },
+  { id: "peca-brand-3", big: false },
+  { id: "1d27afc46d663148e8d64cdf65d2bda7", big: false },
+  { id: "peca-brand-5", big: true },
+  { id: "6e3cf2df04bc30487070f16fa679959d", big: true },
+  { id: "peca-agostinho", big: false },
+  { id: "peca-brand-4", big: false },
+  { id: "42872eae459bcc63f3f1d4a78d18bf16", big: false },
+  { id: "peca-brand-2", big: false },
+  { id: "d1ef4df00fea8e90e0cb5681450cc286", big: false },
+  { id: "0c6b9d08206dcb36817635b758a66520", big: false },
 ] as const;
 
 /** Cobertura de eventos (CMAC, Congresso INA e Congresso Espectro 2026): parede em perspectiva. */
@@ -305,7 +305,9 @@ export const MORE_PROJECTS = [
   { key: "oftalmo", img: "2bf453809b38f56800cd5cf58dbc9699" },
   { key: "luau", img: "9f76cc8a6df6db6842f4c4f15eb2eaf5" },
   { key: "triwer", img: "dad48dcb14cab4f0cee0ebff672d98c6" },
+  { key: "coroinhas", img: "3cbd9db95d55bcc64829310b6335cbea", contain: true },
   { key: "ejc", img: "01f597092797f4bd1b569bb7acbafe5f" },
+  { key: "valorize", img: "0fb07efe5243be38922eb16668d65c5d" },
   { key: "estrateclass", img: "5d3e50916390bf25816d1321b1027f2b" },
 ] as const;
 

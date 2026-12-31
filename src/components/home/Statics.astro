@@ -1,9 +1,10 @@
 ---
 import { getImage } from "astro:assets";
-/** Estáticos: uma peça por vez, ampliada no lightbox. */
+/** 7 · Estáticos: bento grid com todas as peças; o clique amplia no lightbox. */
 import { STATICS } from "../../config/home";
 import { homeText } from "../../i18n/home";
 import type { Lang } from "../../i18n/ui";
+import Img from "../Img.astro";
 import Lightbox from "../Lightbox.astro";
 import { homeImage } from "./images";
 
@@ -13,33 +14,32 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = homeText[lang];
-const pad = (n: number) => String(n).padStart(2, "0");
 
 const statics = await Promise.all(
-  STATICS.map(async (id, i) => ({
-    id,
-    caption: `${t.staticItem} ${pad(i + 1)}`,
-    full: (await getImage({ src: homeImage(id), width: 1080, format: "webp" })).src,
-    thumb: (await getImage({ src: homeImage(id), width: 240, format: "webp" })).src,
+  STATICS.map(async (s, i) => ({
+    ...s,
+    caption: `${t.staticItem} ${String(i + 1).padStart(2, "0")}`,
+    full: (await getImage({ src: homeImage(s.id), width: 1080, format: "webp" })).src,
+    sizes: s.big ? "(max-width: 720px) 44vw, 430px" : "(max-width: 720px) 30vw, 210px",
   })),
 );
 ---
 
 <section class="sec stk statics">
-  <div class="wrap stack-sm">
+  <div class="wrap stack">
     <div class="sec-head">
       <div>
         <p class="eyebrow">{t.staticsLabel}</p>
         <h2 class="h2 h2-sm">{t.staticsTitle}</h2>
       </div>
-      <span class="muted hint">{t.staticsHint}</span>
+      <span class="hint">{t.staticsHint}</span>
     </div>
-    <ul class="minis" data-gallery data-title={t.staticsName} data-orient="portrait">
+    <ul class="bento" data-gallery data-title={t.staticsName} data-orient="portrait">
       {
         statics.map((s) => (
-          <li>
-            <button type="button" class="mini" data-full={s.full} data-caption={s.caption} aria-label={`${t.zoom}: ${s.caption}`}>
-              <img src={s.thumb} alt="" width="120" height="150" loading="lazy" decoding="async" />
+          <li class:list={["cell", { big: s.big }]}>
+            <button type="button" class="piece" data-full={s.full} data-caption={s.caption} aria-label={`${t.zoom}: ${s.caption}`}>
+              <Img src={homeImage(s.id)} alt="" ratio="4 / 5" widths={[360, 480, 860]} sizes={s.sizes} quality={70} />
             </button>
           </li>
         ))
@@ -51,56 +51,106 @@ const statics = await Promise.all(
 <Lightbox labels={t.lb} />
 
 <style>
-  .muted {
-    color: var(--muted);
-  }
-  .statics {
-    padding-block: 120px;
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
   }
   .hint {
     font-size: 14px;
+    color: var(--muted);
   }
-  .minis {
+  .bento {
     list-style: none;
     margin: 0;
-    padding: 8px 2px 16px;
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scrollbar-width: thin;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 16px;
   }
-  .mini {
-    all: unset;
-    display: block;
-    cursor: zoom-in;
-    width: 120px;
+  .cell {
+    position: relative;
     aspect-ratio: 4 / 5;
-    border-radius: 4px;
+  }
+  /* As grandes têm lugar marcado; as outras preenchem o resto sem deixar buraco. */
+  .cell.big {
+    aspect-ratio: auto;
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 2;
+  }
+  .cell.big ~ .big {
+    grid-column: 5 / span 2;
+    grid-row: 2 / span 2;
+  }
+  .cell.big ~ .big ~ .big {
+    grid-column: 2 / span 2;
+    grid-row: 3 / span 2;
+  }
+  .piece {
+    all: unset;
+    position: absolute;
+    inset: 0;
+    cursor: zoom-in;
+    border-radius: 10px;
     overflow: hidden;
-    background: var(--soft);
-    box-shadow: 0 6px 14px -8px rgb(0 0 0 / 0.4);
-    transition: transform var(--dur-hover) var(--ease-out);
+    transition:
+      transform var(--dur-hover) var(--ease-out),
+      box-shadow var(--dur-hover);
   }
-  .mini img {
-    width: 100%;
+  .piece :global(.img) {
     height: 100%;
-    object-fit: cover;
   }
-  .mini:hover {
-    transform: translateY(-3px) scale(1.04);
+  .piece :global(img) {
+    transition:
+      opacity var(--dur-enter) var(--ease-out),
+      transform var(--dur-expand) var(--ease-out);
   }
-  .mini:focus-visible {
+  .piece:hover {
+    transform: translateY(var(--hover-lift));
+    box-shadow: 0 24px 40px -24px rgb(0 0 0 / 0.55);
+  }
+  .piece:hover :global(img) {
+    transform: scale(1.03);
+  }
+  .piece:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
-  .stack-sm {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+
+  @media (max-width: 1000px) {
+    .bento {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .cell.big ~ .big {
+      grid-column: 3 / span 2;
+      grid-row: 3 / span 2;
+    }
+    .cell.big ~ .big ~ .big {
+      grid-column: 1 / span 2;
+      grid-row: 5 / span 2;
+    }
+  }
+  /* Celular: duas colunas, com só a primeira peça grande. */
+  @media (max-width: 720px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .cell.big {
+      aspect-ratio: 4 / 5;
+      grid-row: auto;
+    }
+    .cell.big ~ .big,
+    .cell.big ~ .big ~ .big {
+      grid-column: auto;
+      grid-row: auto;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mini {
+    .piece,
+    .piece :global(img) {
       transition: none;
     }
   }

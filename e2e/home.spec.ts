@@ -107,7 +107,7 @@ test.describe("home", () => {
 
   test("estático abre no lightbox", async ({ page }) => {
     await page.goto("/");
-    await page.locator(".minis [data-full]").first().click();
+    await page.locator(".bento [data-full]").first().click();
     await expect(page.locator("dialog.lb")).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.locator("dialog.lb")).toBeHidden();
