@@ -154,6 +154,9 @@ const pt = {
     ["Motion & vídeo", "Motion cards, aberturas e edição para redes e cobertura de eventos."],
   ],
   processLabel: "Processo",
+  roseLabel:
+    "Rosácea que se constrói em quatro etapas: o ponto, a geometria, a pedra e o vitral aceso, com o monograma HG no centro",
+  roseLine: "O que começa na escuta termina em luz.",
   steps: [
     ["Escutar", "Briefing e imersão no seu negócio."],
     ["Ordenar", "Posicionamento, referências e direção."],
@@ -310,6 +313,9 @@ const en: HomeCopy = {
     ["Motion & video", "Motion cards, openers and editing for social media and event coverage."],
   ],
   processLabel: "Process",
+  roseLabel:
+    "Rose window built in four steps: the point, the geometry, the stone and the lit stained glass, with the HG monogram at the center",
+  roseLine: "What starts with listening ends in light.",
   steps: [
     ["Listen", "Briefing and a deep dive into your business."],
     ["Order", "Positioning, references and direction."],
@@ -484,6 +490,9 @@ const es: HomeCopy = {
     ["Motion y video", "Motion cards, aperturas y edición para redes y cobertura de eventos."],
   ],
   processLabel: "Proceso",
+  roseLabel:
+    "Rosetón construido en cuatro etapas: el punto, la geometría, la piedra y el vitral encendido, con el monograma HG en el centro",
+  roseLine: "Lo que empieza escuchando termina en luz.",
   steps: [
     ["Escuchar", "Briefing e inmersión en tu negocio."],
     ["Ordenar", "Posicionamiento, referencias y dirección."],

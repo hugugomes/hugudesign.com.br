@@ -247,14 +247,6 @@ export const MORE_PROJECTS = [
   { key: "estrateclass", img: "5d3e50916390bf25816d1321b1027f2b" },
 ] as const;
 
-/** Imagens dos 4 passos do processo, na ordem. */
-export const PROCESS_IMGS = [
-  "57b153bc122ff5a8c0ea0e7d7638b4fa",
-  "252a3afb781090fe82934c62b1ac4324",
-  "2f6adc505f7b60824b2cd513b1f5a61c",
-  "341342bd4fd7f65d200ea7fbeaa25063",
-] as const;
-
 /** Catholicum Studio: dois cases com página e três desdobramentos. Crédito obrigatório. */
 export const CATHOLICUM_CASES = [
   { key: "goncalo", img: "projetos/sao-goncalo-uniforme", page: "/projetos/colegio-sao-goncalo/" },

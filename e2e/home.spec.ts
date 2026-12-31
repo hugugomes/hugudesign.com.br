@@ -101,6 +101,32 @@ test.describe("home", () => {
     await expect(page.locator("[data-drift]")).toHaveClass(/is-paused/);
   });
 
+  test("processo: a rosácea começa apagada e termina acesa", async ({ page }, info) => {
+    await page.goto("/");
+    const rose = page.getByRole("img", { name: /Rosácea que se constrói/ });
+    const glass = page.locator("[data-process] .sec-glass").last();
+    const opacity = () => glass.evaluate((el) => Number(getComputedStyle(el).opacity));
+    await rose.scrollIntoViewIfNeeded();
+    const pinned = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
+    if (info.project.name === "reduced-motion" || !pinned) {
+      expect(await opacity()).toBe(1);
+      return;
+    }
+    const at = (part: number) =>
+      page.locator("[data-process]").evaluate((el, p) => {
+        const top = el.getBoundingClientRect().top + scrollY;
+        scrollTo({
+          top: top + (el.getBoundingClientRect().height - innerHeight) * p,
+          behavior: "instant",
+        });
+      }, part);
+    await at(0.2);
+    await expect.poll(opacity).toBe(0);
+    await at(0.76);
+    await expect.poll(opacity).toBe(1);
+    await expect(page.getByText("O que começa na escuta termina em luz.")).toBeVisible();
+  });
+
   test("com reduced-motion nada fica em loop", async ({ page }, info) => {
     test.skip(info.project.name !== "reduced-motion", "só no projeto reduced-motion");
     await page.goto("/");
