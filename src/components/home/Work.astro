@@ -30,7 +30,7 @@ const big = WORK_BIG.map((p) => ({
   ...p,
   name: t.projects[p.key][0],
   cat: t.projects[p.key][1],
-  href: "page" in p ? localizedPath(lang, p.page) : undefined,
+  href: p.key === "teaGv" ? p.page : localizedPath(lang, p.page),
 }));
 const small = WORK_SMALL.map((p) => ({
   ...p,
@@ -85,22 +85,13 @@ const statics = await Promise.all(
       {
         big.map((p) => (
           <li>
-            {p.href ? (
-              <a class="card" href={p.href}>
-                <Img src={homeImage(p.img)} alt={p.name} ratio="4 / 3" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
-                <span class="cap">
-                  <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
-                  <span class="more">{t.seeProject} <Arrow /></span>
-                </span>
-              </a>
-            ) : (
-              <div class="card">
-                <Img src={homeImage(p.img)} alt={p.name} ratio="4 / 3" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
-                <span class="cap">
-                  <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
-                </span>
-              </div>
-            )}
+            <a class="card" href={p.href}>
+              <Img src={homeImage(p.img)} alt={p.name} ratio="4 / 3" sizes="(max-width: 720px) 94vw, 440px" class="card-img" />
+              <span class="cap">
+                <span><strong>{p.name}</strong> <span class="muted">{p.cat}</span></span>
+                <span class="more">{t.seeProject} <Arrow /></span>
+              </span>
+            </a>
           </li>
         ))
       }

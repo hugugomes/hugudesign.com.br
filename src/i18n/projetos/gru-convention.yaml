@@ -1,0 +1,59 @@
+order: 4
+accent: "#a9b8ff"
+kicker: { pt: "Design editorial", en: "Editorial design", es: "Diseño editorial" }
+title: { pt: "GRU Convention", en: "GRU Convention", es: "GRU Convention" }
+tagline:
+  {
+    pt: "Um ano de ações em uma leitura que dá vontade de folhear.",
+    en: "A year of work in a report you want to leaf through.",
+    es: "Un año de acciones en una lectura que invita a hojear.",
+  }
+facts:
+  - label: { pt: "Cliente", en: "Client", es: "Cliente" }
+    value: { pt: "GRU Convention", en: "GRU Convention", es: "GRU Convention" }
+  - label: { pt: "Edições", en: "Editions", es: "Ediciones" }
+    value: { pt: "2021 e 2022", en: "2021 and 2022", es: "2021 y 2022" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value: { pt: "Relatório anual", en: "Annual report", es: "Informe anual" }
+  - label: { pt: "Entregas", en: "Deliverables", es: "Entregables" }
+    value: { pt: "Capa · diagramação", en: "Cover · layout", es: "Portada · diagramación" }
+hero:
+  src: ../../assets/home/18a5d53192f9f73de1266ee561ecbeef.webp
+  alt:
+    {
+      pt: "Capa do relatório anual GRU Convention",
+      en: "Cover of the GRU Convention annual report",
+      es: "Portada del informe anual GRU Convention",
+    }
+blocks:
+  - type: text
+    title: { pt: "O projeto", en: "The project", es: "El proyecto" }
+    paras:
+      - {
+          pt: "Um relatório anual costuma ser lido por obrigação. A proposta foi tratar cada página como uma peça de comunicação: capa com presença, ritmo entre texto e imagem e dados fáceis de achar.",
+          en: "Annual reports are usually read out of obligation. The idea was to treat every page as a communication piece: a cover with presence, rhythm between text and image, and data that is easy to find.",
+          es: "Un informe anual suele leerse por obligación. La propuesta fue tratar cada página como una pieza de comunicación: portada con presencia, ritmo entre texto e imagen y datos fáciles de encontrar.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/home/252a3afb781090fe82934c62b1ac4324.webp
+        alt:
+          {
+            pt: "Relatório anual em outra composição, sobre fundo cinza",
+            en: "The annual report on a gray background",
+            es: "Informe anual sobre fondo gris",
+          }
+        caption: { pt: "Capa.", en: "Cover.", es: "Portada." }
+      - src: ../../assets/projetos/gru-paginas.webp
+        alt:
+          {
+            pt: "Páginas internas do relatório, com as ações executadas",
+            en: "Inside pages of the report, with the actions carried out",
+            es: "Páginas internas del informe, con las acciones realizadas",
+          }
+        caption:
+          {
+            pt: "Páginas internas: ações executadas.",
+            en: "Inside pages: actions carried out.",
+            es: "Páginas internas: acciones realizadas.",
+          }

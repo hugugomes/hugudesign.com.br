@@ -4,11 +4,6 @@
  * "Home v2"). Textos ficam em src/i18n/home.ts, nunca aqui.
  */
 
-/** Páginas de projeto já publicadas (o resto aparece sem link até ganhar página). */
-const PROJECT_PAGES = {
-  teaGv: "/projetos/tea-gv/",
-} as const;
-
 /** Parede de projetos em p&b atrás do hero (4 fileiras que deslizam com o cursor). */
 export const HERO_WALL = [
   "46f59f8451c5d776dd128ca0b098cce3",
@@ -42,11 +37,18 @@ export const ABOUT_PORTRAIT = "7ed04ef32ca6ac686f718bf2b9085792";
 /** Destaque do portfólio. */
 export const FEATURED = { key: "arcanjo", img: "7c210ffc376a2613df4d01a063921967" } as const;
 
-/** Cards grandes (4 : 3). `page` liga o card à página do projeto, quando existe. */
+/** Cards grandes (4 : 3), cada um com a página do projeto. */
 export const WORK_BIG = [
-  { key: "teaGv", img: "tea-gv/apresentacao-h-01", page: PROJECT_PAGES.teaGv },
-  { key: "benfeitores", img: "46f59f8451c5d776dd128ca0b098cce3" },
-  { key: "gru", img: "18a5d53192f9f73de1266ee561ecbeef" },
+  { key: "teaGv", img: "tea-gv/apresentacao-h-01", page: "/projetos/tea-gv/" },
+  { key: "espectro", img: "projetos/mapa-tres-vistas", page: "/projetos/mapa-espectro/" },
+  { key: "sala", img: "projetos/sala-frente", page: "/projetos/sala-de-descompressao/" },
+  {
+    key: "benfeitores",
+    img: "46f59f8451c5d776dd128ca0b098cce3",
+    page: "/projetos/benfeitores/",
+  },
+  { key: "gru", img: "18a5d53192f9f73de1266ee561ecbeef", page: "/projetos/gru-convention/" },
+  { key: "sitio", img: "f7d86a769aab1d0ce84dadf80595893a", page: "/projetos/sitio-vai-e-volta/" },
 ] as const;
 
 /** Cards verticais (3 : 4). */
@@ -238,7 +240,6 @@ export const COVERAGE = [
 
 /** Mais projetos: cinza que ganha cor sob o cursor. */
 export const MORE_PROJECTS = [
-  { key: "sitio", img: "f7d86a769aab1d0ce84dadf80595893a" },
   { key: "oftalmo", img: "2bf453809b38f56800cd5cf58dbc9699" },
   { key: "luau", img: "9f76cc8a6df6db6842f4c4f15eb2eaf5" },
   { key: "triwer", img: "dad48dcb14cab4f0cee0ebff672d98c6" },
@@ -252,4 +253,15 @@ export const PROCESS_IMGS = [
   "252a3afb781090fe82934c62b1ac4324",
   "2f6adc505f7b60824b2cd513b1f5a61c",
   "341342bd4fd7f65d200ea7fbeaa25063",
+] as const;
+
+/** Catholicum Studio: dois cases com página e três desdobramentos. Crédito obrigatório. */
+export const CATHOLICUM_CASES = [
+  { key: "goncalo", img: "projetos/sao-goncalo-uniforme", page: "/projetos/colegio-sao-goncalo/" },
+  { key: "brasao", img: "projetos/brasao-quadro", page: "/projetos/brasao-sacerdotal/" },
+] as const;
+export const CATHOLICUM_EXTENSIONS = [
+  { key: "neves", img: "projetos/neves-canecas" },
+  { key: "domingos", img: "projetos/sao-domingos-placa" },
+  { key: "nazareno", img: "projetos/nazareno-camiseta" },
 ] as const;

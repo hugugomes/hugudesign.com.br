@@ -1,0 +1,97 @@
+order: 7
+flag: catholicum
+accent: "#d8b26a"
+kicker:
+  {
+    pt: "Catholicum Studio · Heráldica",
+    en: "Catholicum Studio · Heraldry",
+    es: "Catholicum Studio · Heráldica",
+  }
+title: { pt: "Brasão Sacerdotal", en: "Priestly Coat of Arms", es: "Escudo Sacerdotal" }
+tagline:
+  {
+    pt: "Tradição, teologia e beleza em uma só composição.",
+    en: "Tradition, theology and beauty in a single composition.",
+    es: "Tradición, teología y belleza en una sola composición.",
+  }
+facts:
+  - label: { pt: "Cliente", en: "Client", es: "Cliente" }
+    value:
+      {
+        pt: "Pe. João Paulo da Silva",
+        en: "Pe. João Paulo da Silva",
+        es: "Pe. João Paulo da Silva",
+      }
+  - label: { pt: "Ano", en: "Year", es: "Año" }
+    value: { pt: "2026", en: "2026", es: "2026" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value:
+      {
+        pt: "Brasão, versões e aplicações",
+        en: "Coat of arms, versions and applications",
+        es: "Escudo, versiones y aplicaciones",
+      }
+  - label: { pt: "Crédito", en: "Credit", es: "Crédito" }
+    value: { pt: "Catholicum Studio", en: "Catholicum Studio", es: "Catholicum Studio" }
+hero:
+  src: ../../assets/projetos/brasao-quadro.webp
+  alt:
+    {
+      pt: "Brasão emoldurado em um escritório de madeira",
+      en: "Framed coat of arms in a wood-paneled study",
+      es: "Escudo enmarcado en un despacho de madera",
+    }
+blocks:
+  - type: text
+    title: { pt: "A essência", en: "The essence", es: "La esencia" }
+    paras:
+      - {
+          pt: "O brasão sacerdotal é mais do que um elemento visual: é a expressão simbólica da identidade, da espiritualidade e da missão do sacerdote. Cada forma, cor e símbolo nasce da sua história e das suas devoções.",
+          en: "A priestly coat of arms is more than a visual element: it is the symbolic expression of the priest's identity, spirituality and mission. Every shape, color and symbol comes from his story and devotions.",
+          es: "El escudo sacerdotal es más que un elemento visual: es la expresión simbólica de la identidad, la espiritualidad y la misión del sacerdote. Cada forma, color y símbolo nace de su historia y sus devociones.",
+        }
+      - {
+          pt: "O trabalho foi traduzir os elementos centrais do ministério e organizá-los em uma composição clara e equilibrada.",
+          en: "The work was to translate the central elements of his ministry and organize them into a clear, balanced composition.",
+          es: "El trabajo fue traducir los elementos centrales de su ministerio y organizarlos en una composición clara y equilibrada.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/projetos/brasao-ouro.webp
+        alt:
+          {
+            pt: "Brasão em cores sobre fundo dourado",
+            en: "Full-color coat of arms on gold",
+            es: "Escudo a color sobre fondo dorado",
+          }
+        caption: { pt: "Versão oficial.", en: "Official version.", es: "Versión oficial." }
+      - src: ../../assets/projetos/brasao-uma-cor.webp
+        alt:
+          {
+            pt: "Brasão em uma cor sobre fundo azul",
+            en: "One-color coat of arms on blue",
+            es: "Escudo a un color sobre fondo azul",
+          }
+        caption: { pt: "Versão em uma cor.", en: "One-color version.", es: "Versión a un color." }
+  - type: images
+    items:
+      - src: ../../assets/projetos/brasao-papel.webp
+        alt:
+          {
+            pt: "Brasão impresso em papel texturizado",
+            en: "Coat of arms printed on textured paper",
+            es: "Escudo impreso en papel texturizado",
+          }
+  - type: images
+    items:
+      - src: ../../assets/projetos/brasao-carimbo.webp
+        alt:
+          {
+            pt: "Carimbo de madeira com o brasão",
+            en: "Wooden stamp with the coat of arms",
+            es: "Sello de madera con el escudo",
+          }
+        caption: { pt: "Carimbo.", en: "Stamp.", es: "Sello." }
+  - type: palette
+    title: { pt: "Paleta", en: "Palette", es: "Paleta" }
+    colors: ["#368BCB", "#BA1818", "#C8A466", "#FFFFFF"]

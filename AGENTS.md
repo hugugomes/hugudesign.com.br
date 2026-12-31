@@ -6,7 +6,7 @@ Se uma instrução de chat entrar em conflito com este arquivo, pergunte ao Hugu
 ## 1. O projeto
 
 - Portfólio de **Hugu Gomes** (designer, branding e social media). Público: clientes no Brasil e no exterior.
-- **Astro** (site estático) + TypeScript + CSS puro. Idiomas: `/` (PT-BR), `/en/`, `/es/`. Páginas: home, cases, `/links/` e `/cv/`.
+- **Astro** (site estático) + TypeScript + CSS puro. Idiomas: `/` (PT-BR), `/en/`, `/es/`. Páginas: home, cases em `/projetos/<nome>/`, `/links/`, `/cv/` e 404.
 - Hospedagem: **Cloudflare Pages** (projeto `hugudesign`, `hugudesign.pages.dev`), com DNS e e-mail (`contato@`) no Cloudflare. O Pages publica sozinho quando um PR entra na `main` e gera uma prévia por branch (`https://<branch-com-hifens>.hugudesign.pages.dev`).
 - Domínio: desde 14/12/2026, `hugudesign.com.br` e `www` apontam direto para o Pages (domínios personalizados do projeto `hugudesign`). O WordPress antigo na Hostinger e o Worker de transição foram desligados (#19). O e-mail `contato@` continua pelo Email Routing do Cloudflare.
 - Cabeçalhos e redirecionamentos do Pages ficam em `public/_headers` e `public/_redirects`.
@@ -81,8 +81,11 @@ Contrato de arquitetura:
 
 ## 7. Conteúdo e restrições
 
-- **Catholicum** e **Grupo Empresarial Castro** ficam atrás das flags `SHOW_CATHOLICUM` e `SHOW_CASTRO` em `src/config/flags.ts`, desligadas por padrão. Os contratos exigem autorização por escrito antes de publicar, e o Catholicum exige o crédito "Catholicum Studio".
-- **Repositório público:** imagens de Catholicum e Castro **não entram no repositório** antes da autorização por escrito, porque num repo público até um arquivo escondido fica visível.
+- **Catholicum** e **Congresso Espectro / Grupo Empresarial Castro** estão liberados (o Hugu tem a autorização) e ficam atrás de `PROJECT_FLAGS` em `src/config/flags.ts`: para tirar do ar, é só desligar a flag.
+- **Catholicum:** todo trabalho leva o crédito "Catholicum Studio". Entram só Colégio São Gonçalo e Brasão Sacerdotal, com os desdobramentos Santuário N. Sra. das Neves, Paróquia São Domingos de Gusmão e Pe. Nazareno. N. Sra. da Saúde fica fora.
+- **Repositório público:** qualquer imagem commitada fica visível, mesmo com a flag desligada. Trabalho de cliente novo só entra depois da autorização.
+- **Novo case:** um arquivo YAML em `src/i18n/projetos/` (textos em PT/EN/ES) e as imagens em `src/assets/projetos/`.
+- **Currículo:** os textos ficam em `src/i18n/cv.ts`. Mudou o texto, rode `npm run build && npm run cv:pdf` para refazer os PDFs de `public/cv/`.
 - **Simpósio TEA-GV:** case publicado em `/projetos/tea-gv/` (flag `SHOW_TEAGV`, aprovado pela cliente em 21/11/2026). As imagens são a versão de portfólio, com valores das cotas e contatos desfocados: nunca troque por versões sem desfoque. O antigo `/tea-gv/` (prévia) redireciona para o case.
 - O **Pitch CMAC** nunca entra no site.
 - Imagens: WebP ou AVIF, no máximo 2400px, e menos de 3 MB por página.
@@ -96,4 +99,5 @@ npm run dev       # desenvolvimento (localhost:4321)
 npm run check     # lint + typecheck + arch + knip + testes (o mesmo que a CI)
 npm run e2e       # Playwright
 npm run build     # gera dist/
+npm run cv:pdf    # refaz os PDFs do currículo (depois do build)
 ```

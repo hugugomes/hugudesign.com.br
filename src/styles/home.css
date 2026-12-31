@@ -141,6 +141,15 @@
   opacity: 0.55;
   transition: opacity var(--dur-hover);
 }
+/* Fundo do botão por cima do brilho: só a borda acende e o texto mantém o contraste. */
+.pro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: var(--brand);
+}
 .pro:hover::before,
 .pro:focus-visible::before {
   opacity: 1;

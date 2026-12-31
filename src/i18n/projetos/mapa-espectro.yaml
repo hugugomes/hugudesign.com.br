@@ -1,0 +1,121 @@
+order: 1
+flag: castro
+accent: "#6aaef0"
+kicker:
+  {
+    pt: "Congresso Espectro 2026 · Mapa interativo",
+    en: "Congresso Espectro 2026 · Interactive map",
+    es: "Congresso Espectro 2026 · Mapa interactivo",
+  }
+title: { pt: "Mapa do evento", en: "Event map", es: "Mapa del evento" }
+tagline:
+  {
+    pt: "Um mapa e três jeitos de se encontrar no congresso.",
+    en: "One map, three ways to find your way around the congress.",
+    es: "Un mapa y tres maneras de ubicarse en el congreso.",
+  }
+facts:
+  - label: { pt: "Cliente", en: "Client", es: "Cliente" }
+    value:
+      {
+        pt: "Congresso Espectro · Grupo Empresarial Castro",
+        en: "Congresso Espectro · Grupo Empresarial Castro",
+        es: "Congresso Espectro · Grupo Empresarial Castro",
+      }
+  - label: { pt: "Ano", en: "Year", es: "Año" }
+    value: { pt: "2026", en: "2026", es: "2026" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value:
+      {
+        pt: "Mapa interativo para o app do evento",
+        en: "Interactive map for the event app",
+        es: "Mapa interactivo para la app del evento",
+      }
+  - label: { pt: "Entregas", en: "Deliverables", es: "Entregables" }
+    value:
+      {
+        pt: "Plano com índice · 3D · 3D ilustrado",
+        en: "Flat with index · 3D · illustrated 3D",
+        es: "Plano con índice · 3D · 3D ilustrado",
+      }
+hero:
+  src: ../../assets/projetos/mapa-tres-vistas.webp
+  alt:
+    {
+      pt: "As três visualizações do mapa lado a lado, em celulares",
+      en: "The three map views side by side on phones",
+      es: "Las tres vistas del mapa lado a lado, en celulares",
+    }
+blocks:
+  - type: text
+    title: { pt: "O desafio", en: "The challenge", es: "El desafío" }
+    paras:
+      - {
+          pt: "Mais de 4 mil pessoas circulando por plenária, área de exposição, credenciamento, restaurante e áreas restritas, num centro de eventos que muitas visitavam pela primeira vez.",
+          en: "More than 4 thousand people moving through the main hall, exhibition area, registration, restaurant and restricted areas, in a venue many were visiting for the first time.",
+          es: "Más de 4 mil personas circulando por la plenaria, el área de exposición, la acreditación, el restaurante y las áreas restringidas, en un centro de eventos que muchas visitaban por primera vez.",
+        }
+      - {
+          pt: "O ponto de partida era a planta técnica do espaço. O trabalho foi transformar medidas e cotas em um mapa que qualquer congressista entende em poucos segundos, no celular.",
+          en: "The starting point was the technical floor plan. The job was to turn measurements into a map any attendee understands in seconds, on a phone.",
+          es: "El punto de partida era el plano técnico del espacio. El trabajo fue convertir medidas y cotas en un mapa que cualquier asistente entiende en pocos segundos, en el celular.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/projetos/mapa-plano.webp
+        alt:
+          {
+            pt: "Mapa em vista de cima com stands numerados",
+            en: "Top view of the map with numbered booths",
+            es: "Mapa visto desde arriba con stands numerados",
+          }
+        caption:
+          {
+            pt: "Plano com índice. Cada stand vira um número colorido, listado abaixo do mapa.",
+            en: "Flat with index. Each booth becomes a colored number, listed below the map.",
+            es: "Plano con índice. Cada stand se vuelve un número de color, listado debajo del mapa.",
+          }
+      - src: ../../assets/projetos/mapa-3d.webp
+        alt:
+          {
+            pt: "Mapa em 3D com os expositores",
+            en: "3D map with exhibitors",
+            es: "Mapa en 3D con los expositores",
+          }
+        caption:
+          {
+            pt: "3D. Áreas com altura e câmera girada para mostrar as fachadas.",
+            en: "3D. Areas with height and a rotated camera to show the booth fronts.",
+            es: "3D. Áreas con altura y cámara girada para mostrar las fachadas.",
+          }
+      - src: ../../assets/projetos/mapa-ilustrado.webp
+        alt:
+          {
+            pt: "Mapa em 3D ilustrado com tendas listradas",
+            en: "Illustrated 3D map with striped tents",
+            es: "Mapa en 3D ilustrado con carpas a rayas",
+          }
+        caption:
+          {
+            pt: "3D ilustrado. Stands como tendas listradas, árvores e piso texturizado.",
+            en: "Illustrated 3D. Booths as striped tents, trees and textured ground.",
+            es: "3D ilustrado. Stands como carpas a rayas, árboles y piso texturizado.",
+          }
+  - type: text
+    title: { pt: "As decisões", en: "The decisions", es: "Las decisiones" }
+    paras:
+      - {
+          pt: "Um botão de camadas alterna entre as três vistas em qualquer celular. Tocar num stand ou num item do índice abre o expositor.",
+          en: "A layers button switches between the three views on any phone. Tapping a booth or an index item opens the exhibitor.",
+          es: "Un botón de capas alterna entre las tres vistas en cualquier celular. Tocar un stand o un ítem del índice abre el expositor.",
+        }
+      - {
+          pt: "Portas em âmbar são de uso normal; em vermelho, só abrem em emergência. Áreas hachuradas têm acesso restrito.",
+          en: "Amber doors are for regular use; red ones open only in an emergency. Hatched areas have restricted access.",
+          es: "Las puertas en ámbar son de uso normal; las rojas solo se abren en emergencias. Las áreas rayadas tienen acceso restringido.",
+        }
+      - {
+          pt: "Foram dez rodadas de ajuste, sempre conferindo posições e medidas com a planta oficial.",
+          en: "It took ten rounds of adjustments, always checking positions and measurements against the official floor plan.",
+          es: "Fueron diez rondas de ajuste, siempre verificando posiciones y medidas con el plano oficial.",
+        }

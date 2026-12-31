@@ -1,0 +1,102 @@
+order: 5
+accent: "#e7c66e"
+kicker: { pt: "Identidade & catálogo", en: "Identity & catalog", es: "Identidad y catálogo" }
+title: { pt: "Sítio Vai e Volta", en: "Sítio Vai e Volta", es: "Sítio Vai e Volta" }
+tagline:
+  {
+    pt: "Visual à altura do sabor.",
+    en: "A look that lives up to the flavor.",
+    es: "Una imagen a la altura del sabor.",
+  }
+facts:
+  - label: { pt: "Cliente", en: "Client", es: "Cliente" }
+    value:
+      {
+        pt: "Sítio Vai e Volta · Café Rodolphi",
+        en: "Sítio Vai e Volta · Café Rodolphi",
+        es: "Sítio Vai e Volta · Café Rodolphi",
+      }
+  - label: { pt: "Ano", en: "Year", es: "Año" }
+    value: { pt: "2026", en: "2026", es: "2026" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value:
+      {
+        pt: "Estruturação visual da marca",
+        en: "Visual structuring of the brand",
+        es: "Estructuración visual de la marca",
+      }
+  - label: { pt: "Entregas", en: "Deliverables", es: "Entregables" }
+    value:
+      {
+        pt: "Sistema visual · catálogos institucionais",
+        en: "Visual system · institutional catalogs",
+        es: "Sistema visual · catálogos institucionales",
+      }
+hero:
+  src: ../../assets/home/f7d86a769aab1d0ce84dadf80595893a.jpg
+  alt:
+    {
+      pt: "Capa do projeto Sítio Vai e Volta, com café e a marca sobre a plantação",
+      en: "Sítio Vai e Volta project cover, with coffee and the logo over the plantation",
+      es: "Portada del proyecto Sítio Vai e Volta, con café y la marca sobre la plantación",
+    }
+blocks:
+  - type: text
+    title: { pt: "O desafio", en: "The challenge", es: "El desafío" }
+    paras:
+      - {
+          pt: "Durante o desenvolvimento dos materiais solicitados, identifiquei a necessidade de estruturar de forma mais clara a identidade visual do Sítio Vai e Volta.",
+          en: "While developing the requested materials, I saw the need to structure Sítio Vai e Volta's visual identity more clearly.",
+          es: "Durante el desarrollo de los materiales solicitados, identifiqué la necesidad de estructurar con más claridad la identidad visual de Sítio Vai e Volta.",
+        }
+      - {
+          pt: "Organizei os principais elementos da marca em um sistema visual mais definido, uma base sólida para aplicações coerentes, sem alterar a essência da marca e valorizando o que já tinha sido construído.",
+          en: "I organized the brand's main elements into a better defined visual system, a solid base for consistent applications, without changing its essence and valuing what had already been built.",
+          es: "Organicé los principales elementos de la marca en un sistema visual más definido, una base sólida para aplicaciones coherentes, sin alterar su esencia y valorando lo ya construido.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sitio-catalogo.webp
+        alt:
+          {
+            pt: "Catálogo impresso em uso, na mesa de um restaurante",
+            en: "Printed catalog in use at a restaurant table",
+            es: "Catálogo impreso en uso, en la mesa de un restaurante",
+          }
+      - src: ../../assets/projetos/sitio-embalagens.webp
+        alt:
+          {
+            pt: "Catálogos do Sítio Vai e Volta com café e frutos",
+            en: "Sítio Vai e Volta catalogs with coffee and berries",
+            es: "Catálogos de Sítio Vai e Volta con café y frutos",
+          }
+  - type: palette
+    title: { pt: "Paleta", en: "Palette", es: "Paleta" }
+    colors: ["#822127", "#E7C66E", "#E0CFC0", "#F7F6F5", "#1D1D1B"]
+  - type: text
+    title: { pt: "Tipografia", en: "Typography", es: "Tipografía" }
+    paras:
+      - {
+          pt: "Dupincel nos destaques, a fonte que mais se aproxima da escrita original do logotipo.",
+          en: "Dupincel for highlights, the typeface closest to the original lettering of the logo.",
+          es: "Dupincel en los destacados, la fuente más cercana a la escritura original del logotipo.",
+        }
+      - {
+          pt: "Gambetta como apoio institucional: a principal evolução do projeto, trazendo estrutura e sofisticação.",
+          en: "Gambetta as institutional support: the project's main evolution, bringing structure and sophistication.",
+          es: "Gambetta como apoyo institucional: la principal evolución del proyecto, con estructura y sofisticación.",
+        }
+      - {
+          pt: "Dancing Script em pequenos detalhes, reforçando o caráter acolhedor e artesanal.",
+          en: "Dancing Script in small details, reinforcing the warm, handmade character.",
+          es: "Dancing Script en pequeños detalles, reforzando el carácter acogedor y artesanal.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sitio-contexto.webp
+        alt:
+          {
+            pt: "Página de contexto do catálogo com o logotipo",
+            en: "Context page of the catalog with the logo",
+            es: "Página de contexto del catálogo con el logotipo",
+          }

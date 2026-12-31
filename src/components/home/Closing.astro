@@ -10,6 +10,7 @@ import { homeText } from "../../i18n/home";
 import type { Lang } from "../../i18n/ui";
 import { localizedPath } from "../../lib/i18n";
 import Img from "../Img.astro";
+import SiteFooter from "../SiteFooter.astro";
 import Arrow from "./Arrow.astro";
 import { homeImage } from "./images";
 
@@ -20,12 +21,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = homeText[lang];
 const ctaWords = t.ctaTitle.split(" ");
-const socials = [
-  ["Instagram", LINKS.instagram],
-  ["Behance", LINKS.behance],
-  ["LinkedIn", LINKS.linkedin],
-  ["YouTube", LINKS.youtube],
-] as const;
 ---
 
 <section id="sobre" class="sec stk about">
@@ -42,6 +37,7 @@ const socials = [
         “{t.quote}” <span class="by">— {t.quoteBy}</span>
       </blockquote>
       <div class="links">
+        <a class="more" href={localizedPath(lang, "cv")}>{t.cvBtn} <Arrow /></a>
         <a class="more" href={localizedPath(lang, "links")}>{t.linksBtn} <Arrow /></a>
       </div>
     </div>
@@ -67,15 +63,7 @@ const socials = [
   </div>
 </section>
 
-<footer class="foot">
-  <div class="wrap row">
-    <span>© 2026 Hugu Gomes · {t.footerPlace}</span>
-    <ul>
-      {socials.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
-      <li><a href={localizedPath(lang, "links")}>Links</a></li>
-    </ul>
-  </div>
-</footer>
+<SiteFooter lang={lang} />
 
 <div class="bot" data-bot>
   <div class="pop" id="hg-bot" role="dialog" aria-label="HG" hidden data-bot-pop>
@@ -242,39 +230,6 @@ const socials = [
     font-size: 17px;
   }
   .btns .more {
-    color: var(--night-ink);
-  }
-
-  .foot {
-    padding: 40px var(--gutter);
-    background: var(--night);
-    color: var(--night-muted);
-    border-top: 1px solid rgb(238 241 245 / 0.12);
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    font-size: 15px;
-    padding-right: 96px;
-  }
-  .row ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-  .row a {
-    color: inherit;
-    text-decoration: none;
-    display: inline-block;
-    padding: 12px 0;
-    margin: -12px 0;
-  }
-  .row a:hover {
     color: var(--night-ink);
   }
 

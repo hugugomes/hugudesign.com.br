@@ -1,0 +1,68 @@
+---
+/** Rodapé do site: direitos, lugar e redes. */
+import { LINKS } from "../config/links";
+import { homeText } from "../i18n/home";
+import type { Lang } from "../i18n/ui";
+import { localizedPath } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+const socials = [
+  ["Instagram", LINKS.instagram],
+  ["Behance", LINKS.behance],
+  ["LinkedIn", LINKS.linkedin],
+  ["YouTube", LINKS.youtube],
+] as const;
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="row">
+    <span>© {year} Hugu Gomes · {t.footerPlace}</span>
+    <ul>
+      {socials.map(([name, href]) => <li><a href={href}>{name}</a></li>)}
+      <li><a href={localizedPath(lang, "links")}>Links</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    padding: 40px var(--gutter);
+    background: var(--night);
+    color: var(--night-muted);
+    border-top: 1px solid rgb(238 241 245 / 0.12);
+  }
+  .row {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 15px;
+    padding-right: 96px;
+  }
+  .row ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .row a {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+  .row a:hover {
+    color: var(--night-ink);
+  }
+</style>

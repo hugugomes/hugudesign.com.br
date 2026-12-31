@@ -1,0 +1,94 @@
+order: 3
+accent: "#e0b04a"
+kicker: { pt: "Identidade de campanha", en: "Campaign identity", es: "Identidad de campaña" }
+title:
+  {
+    pt: "Benfeitores da Nova São Roque",
+    en: "Benfeitores da Nova São Roque",
+    es: "Benfeitores da Nova São Roque",
+  }
+tagline:
+  {
+    pt: "Ouro, prata e safira: uma campanha com lugar para cada benfeitor.",
+    en: "Gold, silver and sapphire: a campaign with a place for every benefactor.",
+    es: "Oro, plata y zafiro: una campaña con lugar para cada benefactor.",
+  }
+facts:
+  - label: { pt: "Ano", en: "Year", es: "Año" }
+    value: { pt: "2024", en: "2024", es: "2024" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value:
+      {
+        pt: "Identidade da campanha e peças",
+        en: "Campaign identity and pieces",
+        es: "Identidad de la campaña y piezas",
+      }
+  - label: { pt: "Entregas", en: "Deliverables", es: "Entregables" }
+    value:
+      {
+        pt: "Envelopes · banners · panfleto · digital",
+        en: "Envelopes · banners · flyer · digital",
+        es: "Sobres · banners · folleto · digital",
+      }
+hero:
+  src: ../../assets/home/46f59f8451c5d776dd128ca0b098cce3.webp
+  alt:
+    {
+      pt: "Assinatura da campanha Benfeitores da Nova São Roque",
+      en: "Benfeitores da Nova São Roque campaign signature",
+      es: "Firma de la campaña Benfeitores da Nova São Roque",
+    }
+blocks:
+  - type: text
+    title: { pt: "A identidade", en: "The identity", es: "La identidad" }
+    paras:
+      - {
+          pt: "As torres da igreja viram símbolo, emolduradas por ornamentos clássicos em dourado sobre verde profundo. O resultado pede respeito sem perder o calor de uma campanha comunitária.",
+          en: "The church towers become a symbol, framed by classic gold ornaments over deep green. The result commands respect without losing the warmth of a community campaign.",
+          es: "Las torres de la iglesia se vuelven símbolo, enmarcadas por ornamentos clásicos en dorado sobre verde profundo. El resultado pide respeto sin perder el calor de una campaña comunitaria.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/home/cacae04200ccb4864057b82c47864418.webp
+        alt:
+          {
+            pt: "Envelopes da campanha na versão dourada",
+            en: "Campaign envelopes, gold version",
+            es: "Sobres de la campaña en versión dorada",
+          }
+        caption: { pt: "Envelope dourado.", en: "Gold envelope.", es: "Sobre dorado." }
+      - src: ../../assets/home/2f6adc505f7b60824b2cd513b1f5a61c.webp
+        alt:
+          {
+            pt: "Envelopes da campanha na versão verde",
+            en: "Campaign envelopes, green version",
+            es: "Sobres de la campaña en versión verde",
+          }
+        caption: { pt: "Envelope verde.", en: "Green envelope.", es: "Sobre verde." }
+  - type: text
+    title:
+      { pt: "Níveis de contribuição", en: "Contribution levels", es: "Niveles de contribución" }
+    paras:
+      - {
+          pt: "Cada nível de benfeitor ganhou o seu envelope: Ouro, Prata e Safira. A mesma estrutura, com cor e acabamento próprios, para o fiel reconhecer de longe o seu compromisso.",
+          en: "Each level of benefactor got its own envelope: Gold, Silver and Sapphire. The same structure, with its own color and finish, so people recognize their commitment from afar.",
+          es: "Cada nivel de benefactor recibió su sobre: Oro, Plata y Zafiro. La misma estructura, con color y acabado propios, para que el fiel reconozca de lejos su compromiso.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/home/341342bd4fd7f65d200ea7fbeaa25063.webp
+        alt:
+          {
+            pt: "Banner da campanha montado",
+            en: "Campaign banner on display",
+            es: "Banner de la campaña montado",
+          }
+        caption: { pt: "Banner.", en: "Banner.", es: "Banner." }
+      - src: ../../assets/home/57b153bc122ff5a8c0ea0e7d7638b4fa.webp
+        alt:
+          {
+            pt: "Panfleto da campanha, frente e verso",
+            en: "Campaign flyer, front and back",
+            es: "Folleto de la campaña, frente y dorso",
+          }
+        caption: { pt: "Panfleto.", en: "Flyer.", es: "Folleto." }

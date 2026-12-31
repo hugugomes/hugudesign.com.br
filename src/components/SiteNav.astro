@@ -7,27 +7,32 @@ import { LOGO } from "../config/home";
  */
 import { homeText } from "../i18n/home";
 import type { Lang } from "../i18n/ui";
-import { alternates } from "../lib/i18n";
+import { alternates, localizedPath } from "../lib/i18n";
 import { homeImage } from "./home/images";
 
 interface Props {
   lang: Lang;
+  /** Caminho desta página sem o idioma ("" na home), para o seletor de idioma. */
+  path?: string;
+  /** Desligue nas páginas que são sempre escuras. */
+  themeToggle?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, path = "", themeToggle = true } = Astro.props;
+const home = path ? localizedPath(lang, "") : "";
 const t = homeText[lang];
-const langs = alternates("");
+const langs = alternates(path === "404" ? "" : path);
 const anchors = [
-  { href: "#trabalhos", label: t.navWork },
-  { href: "#servicos", label: t.navServices },
-  { href: "#sobre", label: t.navAbout },
-  { href: "#contato", label: t.navContact },
+  { href: `${home}#trabalhos`, label: t.navWork },
+  { href: `${home}#servicos`, label: t.navServices },
+  { href: `${home}#sobre`, label: t.navAbout },
+  { href: `${home}#contato`, label: t.navContact },
 ];
 ---
 
 <header class="nav">
   <nav class="bar glass" aria-label={t.navLabel}>
-    <a class="brand" href="#topo" aria-label="Hugu Gomes">
+    <a class="brand" href={home || "#topo"} aria-label="Hugu Gomes">
       <span class="chip">
         <Image src={homeImage(LOGO)} alt="" width={64} height={64} loading="eager" decoding="async" />
       </span>
@@ -52,11 +57,13 @@ const anchors = [
           </li>
         ))}
       </ul>
+      {themeToggle && (
       <button type="button" class="theme" data-theme-toggle aria-label={t.themeLabel}>
         <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg>
         <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
       </button>
-      <a class="cta pro" href="#contato">{t.navCta}</a>
+      )}
+      <a class="cta pro" href={`${home}#contato`}>{t.navCta}</a>
     </div>
   </nav>
 </header>
@@ -96,7 +103,7 @@ const anchors = [
     justify-content: space-between;
     gap: 16px;
     color: var(--night-ink);
-    background: linear-gradient(180deg, rgb(14 22 34 / 0.82), rgb(7 11 18 / 0.72));
+    background: linear-gradient(180deg, rgb(14 22 34 / 0.92), rgb(7 11 18 / 0.88));
   }
   a {
     color: inherit;

@@ -1,5 +1,6 @@
 ---
 import { getImage } from "astro:assets";
+import { PROJECT_FLAGS } from "../../config/flags";
 /**
  * 8 · Cobertura de eventos: parede infinita em perspectiva (com pausa; para fora da tela).
  * 9 · Mais projetos: imagens em cinza que ganham cor sob o cursor.
@@ -7,6 +8,7 @@ import { getImage } from "astro:assets";
 import { COVERAGE, MORE_PROJECTS } from "../../config/home";
 import { homeText } from "../../i18n/home";
 import type { Lang } from "../../i18n/ui";
+import Catholicum from "./Catholicum.astro";
 import { homeImage } from "./images";
 
 interface Props {
@@ -63,6 +65,8 @@ const more = await Promise.all(
     <div class="fade"></div>
   </div>
 </section>
+
+{PROJECT_FLAGS.catholicum && <Catholicum lang={lang} />}
 
 <section class="sec is-deep stk morep">
   <div class="wrap stack">
@@ -212,6 +216,15 @@ const more = await Promise.all(
     aspect-ratio: 4 / 3;
     background: #0b1220;
     margin-bottom: 12px;
+  }
+  /* Cinco itens em três colunas: o primeiro ocupa duas. */
+  @media (min-width: 1160px) {
+    .chroma-grid li:first-child {
+      grid-column: span 2;
+    }
+    .chroma-grid li:first-child .chroma {
+      aspect-ratio: 8.15 / 3;
+    }
   }
   .chroma img {
     position: absolute;
