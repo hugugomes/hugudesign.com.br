@@ -1,0 +1,464 @@
+---
+/**
+ * Processo (issue #49): uma rosácea que se constrói em quatro etapas, presa na tela.
+ * Na última ela acende, vai ao centro e o olho se abre para a próxima seção.
+ * Peso Jhey (expressão): é um dos momentos-chave da página. Tudo é dirigido pela
+ * rolagem. Sem suporte, ou com movimento reduzido, a rosácea aparece pronta e acesa.
+ */
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import Rosacea from "./Rosacea.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+---
+
+<section class="proc" data-process>
+  <div class="pin">
+    <div class="rays" aria-hidden="true"></div>
+    <div class="move"><div class="zoom"><Rosacea label={t.roseLabel} /></div></div>
+    <div class="steps">
+      <p class="eyebrow">{t.processLabel}</p>
+      <ol>
+        {
+          t.steps.map(([title, text], i) => (
+            <li class={`step s${i + 1}`}>
+              <span class="sn serif">0{i + 1}</span>
+              <span class="sbody">
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <p class="line serif">{t.roseLine}</p>
+    <div class="dawn" aria-hidden="true"></div>
+    <div class="flood" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .proc {
+    --muted: var(--night-muted);
+    --accent: var(--sky);
+    position: relative;
+    background: var(--night);
+    color: var(--night-ink);
+  }
+  .pin {
+    position: relative;
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 110px var(--gutter);
+    display: grid;
+    gap: 56px;
+    align-items: center;
+  }
+  @media (min-width: 821px) {
+    .pin {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .move {
+    order: 2;
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+  }
+  .steps,
+  .steps ol {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .steps ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .step {
+    display: flex;
+    gap: 22px;
+    align-items: baseline;
+  }
+  .sn {
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+    min-width: 52px;
+  }
+  .sbody {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sbody strong {
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .sbody span {
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .line {
+    order: 3;
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
+    font-size: clamp(28px, 3.4vw, 52px);
+    line-height: 1.1;
+  }
+  .rays,
+  .dawn,
+  .flood {
+    display: none;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .proc {
+        height: 560vh;
+        /* A próxima seção já sobe enquanto a luz termina de abrir: sem tela vazia. */
+        margin-bottom: -50vh;
+        view-timeline-name: --proc;
+      }
+      .pin {
+        --size: min(76vh, 46vw, 760px);
+        --side: min(23vw, 330px);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        max-width: none;
+        padding: 0;
+        display: block;
+        overflow: clip;
+      }
+      .steps {
+        position: absolute;
+        top: 50%;
+        left: max(var(--gutter), calc(50vw - var(--wrap) / 2));
+        translate: 0 -50%;
+      }
+      .move {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: var(--size);
+        max-width: none;
+        translate: -50% -50%;
+      }
+      .line {
+        position: absolute;
+        inset: auto var(--gutter) 5.5vh;
+      }
+
+      .steps,
+      .step,
+      .sbody strong,
+      .move,
+      .zoom,
+      .line,
+      .rays,
+      .dawn,
+      .flood,
+      .zoom :global(:is(.ln, .wave, .dot, .eye, .hg, .beads, .sec-glass, .sun, .e1, .e2, .rose)) {
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --proc;
+      }
+
+      /* Texto: cada etapa acende na sua vez e a lista sai quando o vitral vai ao centro. */
+      .step {
+        animation-name: step-on;
+      }
+      .s1 {
+        animation-range: contain 0% contain 17%;
+        --from: 1;
+      }
+      .s2 {
+        animation-range: contain 17% contain 34%;
+      }
+      .s3 {
+        animation-range: contain 34% contain 52%;
+      }
+      .s4 {
+        animation-range: contain 52% contain 68%;
+      }
+      .steps {
+        animation-name: leave;
+        animation-range: contain 65% contain 70%;
+      }
+
+      /* 1 · Escutar: o ponto e as ondas que ele recebe. */
+      .zoom :global(.dot) {
+        animation-name: dot;
+        animation-range: contain 0% contain 62%;
+      }
+      .zoom :global(.wave) {
+        animation-name: wave;
+        animation-range: contain calc(var(--k) * 2.4%) contain calc(7% + var(--k) * 2.4%);
+      }
+      /* 2 · Ordenar: eixos, círculos e estrela. */
+      .zoom :global(.e2 .ln) {
+        stroke-dasharray: 1;
+        animation-name: trace;
+        animation-range: contain 17% contain 33%;
+      }
+      /* 3 · Compor: a pedra ganha forma. */
+      .zoom :global(.e3 .ln) {
+        stroke-dasharray: 1;
+        animation-name: trace;
+        animation-range: contain 34% contain 50%;
+      }
+      .zoom :global(.beads) {
+        animation-name: show;
+        animation-range: contain 46% contain 51%;
+      }
+      .zoom :global(:is(.e1, .e2)) {
+        animation-name: guides;
+        animation-range: contain 34% contain 58%;
+      }
+      /* 4 · Entregar: o vidro acende em volta, como um relógio. */
+      .zoom :global(.sec-glass) {
+        animation-name: show;
+        animation-range: contain calc(52% + var(--k) * 1%) contain calc(57% + var(--k) * 1%);
+      }
+      .zoom :global(:is(.eye, .hg)) {
+        animation-name: show;
+        animation-range: contain 61% contain 66%;
+      }
+      .zoom :global(.sun) {
+        animation-name: show;
+        animation-range: contain 64% contain 72%;
+      }
+      .zoom :global(.rose) {
+        animation-name: settle;
+        animation-range: contain 17% contain 72%;
+      }
+
+      /* Ao centro, com luz atravessando, e então o olho se abre. */
+      .move {
+        animation-name: center;
+        animation-range: contain 66% contain 75%;
+      }
+      .zoom {
+        animation-name: pass;
+        animation-range: contain 66% contain 93%;
+      }
+      .rays {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(130vw, 130vh);
+        aspect-ratio: 1;
+        margin: calc(max(130vw, 130vh) / -2) 0 0 calc(max(130vw, 130vh) / -2);
+        background:
+          radial-gradient(circle, rgb(106 174 240 / 0.34), transparent 52%),
+          repeating-conic-gradient(from 7deg, rgb(251 214 117 / 0.22) 0 5deg, transparent 9deg 15deg, rgb(63 144 230 / 0.2) 20deg 23deg, transparent 27deg 30deg);
+        mask-image: radial-gradient(circle, #000 18%, transparent 62%);
+        animation-name: rays;
+        animation-range: contain 64% contain 90%;
+      }
+      .line {
+        animation-name: say;
+        animation-range: contain 72% contain 83%;
+      }
+      .dawn {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 50% 46%, #fffaf0 0 18%, #ffeec4 34%, #bfdcf6 62%, #6aaef0 100%);
+        animation-name: flood;
+        animation-range: contain 81% contain 90%;
+      }
+      .flood {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: var(--bg);
+        animation-name: flood;
+        animation-range: contain 85.5% contain 93%;
+      }
+    }
+
+    /* Celular: a rosácea fica em cima e as etapas trocam embaixo, uma por vez. */
+    @media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+      .proc {
+        height: 480vh;
+      }
+      .pin {
+        --size: min(88vw, 56svh);
+        --side: 0px;
+        --up: -13svh;
+      }
+      .steps {
+        inset: auto var(--gutter) 9svh;
+        translate: none;
+      }
+      .steps ol {
+        display: grid;
+      }
+      .step {
+        grid-area: 1 / 1;
+        animation-name: step-swap;
+      }
+    }
+  }
+
+  @keyframes step-on {
+    0%,
+    100% {
+      opacity: 0.74;
+      transform: none;
+    }
+    16%,
+    84% {
+      opacity: 1;
+      transform: translateX(8px);
+    }
+  }
+  @keyframes step-swap {
+    0%,
+    100% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    16%,
+    84% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes leave {
+    to {
+      opacity: 0;
+      transform: translateX(-12px);
+      visibility: hidden;
+    }
+  }
+  @keyframes dot {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    4%,
+    92% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes wave {
+    from {
+      opacity: 0;
+      transform: scale(0.55);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes guides {
+    from {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 0.14;
+    }
+  }
+  @keyframes settle {
+    from {
+      transform: rotate(-30deg);
+    }
+  }
+  @keyframes center {
+    from {
+      transform: translate(var(--side), var(--up, 0));
+    }
+    to {
+      transform: translate(0, -4vh);
+    }
+  }
+  @keyframes pass {
+    0% {
+      transform: scale(0.94);
+    }
+    33%,
+    54% {
+      transform: none;
+    }
+    100% {
+      transform: scale(3.4);
+    }
+  }
+  @keyframes rays {
+    0% {
+      opacity: 0;
+      transform: rotate(-24deg) scale(0.9);
+    }
+    40%,
+    80% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(14deg) scale(1.15);
+    }
+  }
+  @keyframes say {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(4px);
+    }
+    28%,
+    76% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  /* A luz sai do olho da rosácea e cobre a tela com a cor da próxima seção. */
+  @keyframes flood {
+    from {
+      clip-path: circle(0% at 50% 46%);
+    }
+    to {
+      clip-path: circle(120% at 50% 46%);
+    }
+  }
+</style>
