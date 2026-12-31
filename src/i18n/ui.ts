@@ -21,13 +21,10 @@ interface LinksCopy {
   langLabel: string;
   workTitle: string;
   workAll: string;
-  moreTitle: string;
-  /** [nome, descrição] */
-  site: [string, string];
-  cv: [string, string];
   socialTitle: string;
   social: Record<"instagram" | "behance" | "linkedin" | "youtube" | "spotify" | "github", string>;
   freeTitle: string;
+  /** [nome, descrição] */
   planner: [string, string];
   get: string;
   teaGv: [string, string];
@@ -49,9 +46,6 @@ export const linksText: Record<Lang, LinksCopy> = {
     langLabel: "Idioma",
     workTitle: "Trabalhos selecionados",
     workAll: "Ver todos os trabalhos",
-    moreTitle: "Conheça mais",
-    site: ["Portfólio completo", "Marcas, carrosséis e congressos"],
-    cv: ["Currículo", "Experiência, formação e PDF"],
     socialTitle: "Redes",
     social: {
       instagram: "Trabalhos e bastidores",
@@ -84,9 +78,6 @@ export const linksText: Record<Lang, LinksCopy> = {
     langLabel: "Language",
     workTitle: "Selected work",
     workAll: "See all work",
-    moreTitle: "Know more",
-    site: ["Full portfolio", "Brands, carousels and congresses"],
-    cv: ["Résumé", "Experience, education and PDF"],
     socialTitle: "Socials",
     social: {
       instagram: "Work and behind the scenes",
@@ -119,9 +110,6 @@ export const linksText: Record<Lang, LinksCopy> = {
     langLabel: "Idioma",
     workTitle: "Trabajos seleccionados",
     workAll: "Ver todos los trabajos",
-    moreTitle: "Conoce más",
-    site: ["Portafolio completo", "Marcas, carruseles y congresos"],
-    cv: ["Currículum", "Experiencia, formación y PDF"],
     socialTitle: "Redes",
     social: {
       instagram: "Trabajos y detrás de escena",

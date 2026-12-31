@@ -41,10 +41,6 @@ const work = [
   })),
 ];
 
-const pages = [
-  { href: homeUrl, name: t.site[0], text: t.site[1] },
-  { href: localizedPath(lang, "cv"), name: t.cv[0], text: t.cv[1] },
-];
 const social = withLinks([
   { name: "Instagram", text: t.social.instagram, href: LINKS.instagram },
   { name: "Behance", text: t.social.behance, href: LINKS.behance },
@@ -133,19 +129,6 @@ const letters = [
           }
         </ul>
         <a class="more all" href={`${homeUrl}#trabalhos`}>{t.workAll} <Arrow /></a>
-      </section>
-
-      <section aria-labelledby="h-more">
-        <h2 id="h-more">{t.moreTitle}</h2>
-        <ul class="rows">
-          {
-            pages.map((p) => (
-              <li>
-                <a href={p.href}><strong>{p.name}</strong><span>{p.text}</span><Arrow /></a>
-              </li>
-            ))
-          }
-        </ul>
       </section>
 
       {

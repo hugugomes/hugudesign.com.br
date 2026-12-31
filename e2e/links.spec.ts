@@ -89,3 +89,10 @@ test("copiar e-mail avisa que copiou", async ({ page }) => {
   await page.getByRole("button", { name: "Copiar e-mail" }).click();
   await expect(page.getByRole("button", { name: "E-mail copiado" })).toBeVisible();
 });
+
+test("a página de links não aponta para o currículo", async ({ page }) => {
+  for (const path of ["/links/", "/en/links/", "/es/links/"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="/cv"]')).toHaveCount(0);
+  }
+});
