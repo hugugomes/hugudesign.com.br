@@ -9,3 +9,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+# Cartão de contato da /links: abre direto na agenda do celular.
+/hugu-gomes.vcf
+  Content-Type: text/vcard; charset=utf-8

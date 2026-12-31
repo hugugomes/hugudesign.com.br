@@ -7,6 +7,7 @@ import { homeText } from "../i18n/home";
 import { HTML_LANG, type Lang } from "../i18n/ui";
 import Base from "../layouts/Base.astro";
 import { alternates } from "../lib/i18n";
+import { personJsonLd } from "../lib/structured-data";
 import "../styles/home.css";
 import Closing from "./home/Closing.astro";
 import Hero from "./home/Hero.astro";
@@ -24,16 +25,7 @@ const { lang } = Astro.props;
 const t = homeText[lang];
 ---
 
-<Base title={t.title} description={t.description} lang={HTML_LANG[lang]} alternates={alternates("")}>
-  <Fragment slot="head">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap"
-    />
-  </Fragment>
-
+<Base title={t.title} description={t.description} lang={HTML_LANG[lang]} alternates={alternates("")} jsonLd={personJsonLd(lang, t.description)}>
   <a class="skip" href="#conteudo">{t.skip}</a>
   <SiteNav lang={lang} />
 

@@ -6,7 +6,7 @@
 import "@fontsource/barlow/latin-400.css";
 import "@fontsource/barlow/latin-500.css";
 import "@fontsource/barlow-condensed/latin-700.css";
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import { LINKS } from "../config/links";
 import { TEA_DS_CARDS, TEA_GROUPS } from "../config/tea-gv";
 import { teaGvText } from "../i18n/tea-gv";
@@ -21,6 +21,13 @@ import "../styles/motion.css";
 const t = teaGvText;
 const p = t.page;
 const logo = teaImage("logo");
+const og = await getImage({
+  src: teaImage("apresentacao-h-01"),
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
 
 const sections = TEA_GROUPS.map((group) => {
   const names = t.pageNames[group.key];
@@ -39,7 +46,7 @@ const sections = TEA_GROUPS.map((group) => {
 const whatsapp = `${LINKS.whatsapp}?text=${encodeURIComponent(p.ctaMessage)}`;
 ---
 
-<Base title={p.title} description={p.description}>
+<Base title={p.title} description={p.description} ogImage={og.src} preloadFont={false}>
   <div class="tea">
     <div class="stripe" aria-hidden="true"></div>
     <nav class="wrap top" aria-label={p.navLabel}>
