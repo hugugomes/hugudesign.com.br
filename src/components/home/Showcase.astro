@@ -23,6 +23,7 @@ const more = await Promise.all(
     ...p,
     name: t.more[p.key][0],
     cat: t.more[p.key][1],
+    ratio: homeImage(p.img).width / homeImage(p.img).height,
     img: await getImage({
       src: homeImage(p.img),
       widths: [480, 800],
@@ -43,10 +44,10 @@ const more = await Promise.all(
         <h2 class="h2 h2-sm">{t.moreTitle}</h2>
       </div>
     </div>
-    <ul class="chroma-grid">
+    <ul class="chroma-rows">
       {
         more.map((m) => (
-          <li>
+          <li style={`--r: ${m.ratio.toFixed(3)}`}>
             <div class:list={["chroma", { contain: "contain" in m }]} data-chroma>
               <img class="gray" src={m.img.src} srcset={m.img.srcSet.attribute} sizes={m.img.attributes.sizes} alt={m.name} loading="lazy" decoding="async" />
               <img class="color" src={m.img.src} srcset={m.img.srcSet.attribute} sizes={m.img.attributes.sizes} alt="" aria-hidden="true" loading="lazy" decoding="async" />
@@ -68,29 +69,32 @@ const more = await Promise.all(
     flex-direction: column;
     gap: 32px;
   }
-  .chroma-grid {
+  /* Fileiras justificadas: cada peça inteira, na proporção dela, e todas com a mesma altura. */
+  .chroma-rows {
+    --h: 280px;
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-    gap: 32px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px 20px;
+  }
+  .chroma-rows li {
+    flex: var(--r) 1 calc(var(--r) * var(--h));
+    min-width: 0;
   }
   .chroma {
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--r);
     background: #0b1220;
     margin-bottom: 12px;
   }
-  /* Sete itens em três colunas: o primeiro e o último ocupam duas. */
-  @media (min-width: 1160px) {
-    .chroma-grid li:is(:first-child, :last-child) {
-      grid-column: span 2;
-    }
-    .chroma-grid li:is(:first-child, :last-child) .chroma {
-      aspect-ratio: 8.15 / 3;
+  @media (max-width: 720px) {
+    .chroma-rows {
+      --h: 176px;
+      gap: 28px 12px;
     }
   }
   .chroma img {

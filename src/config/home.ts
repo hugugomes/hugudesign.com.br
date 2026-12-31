@@ -39,9 +39,9 @@ export const FEATURED = { key: "arcanjo", img: "7c210ffc376a2613df4d01a063921967
 
 /** Cards grandes (4 : 3), cada um com a página do projeto. */
 export const WORK_BIG = [
-  { key: "teaGv", img: "tea-gv/apresentacao-h-01", page: "/projetos/tea-gv/" },
-  { key: "espectro", img: "projetos/mapa-tres-vistas", page: "/projetos/mapa-espectro/" },
-  { key: "sala", img: "projetos/sala-frente", page: "/projetos/sala-de-descompressao/" },
+  { key: "teaGv", img: "capa-tea", page: "/projetos/tea-gv/" },
+  { key: "espectro", img: "capa-mapa", page: "/projetos/mapa-espectro/" },
+  { key: "sala", img: "capa-sala", page: "/projetos/sala-de-descompressao/" },
   {
     key: "benfeitores",
     img: "capa-benfeitores",
@@ -300,15 +300,15 @@ export const TALKS = [
   { key: "maia", ratio: "16 / 9", count: 5 },
 ] as const;
 
-/** Mais projetos: cinza que ganha cor sob o cursor. */
+/** Mais projetos (ordem pensada para fechar duas fileiras iguais no desktop): cinza que ganha cor sob o cursor. */
 export const MORE_PROJECTS = [
-  { key: "oftalmo", img: "2bf453809b38f56800cd5cf58dbc9699" },
-  { key: "luau", img: "9f76cc8a6df6db6842f4c4f15eb2eaf5" },
-  { key: "triwer", img: "dad48dcb14cab4f0cee0ebff672d98c6" },
-  { key: "coroinhas", img: "3cbd9db95d55bcc64829310b6335cbea", contain: true },
-  { key: "ejc", img: "01f597092797f4bd1b569bb7acbafe5f" },
-  { key: "valorize", img: "0fb07efe5243be38922eb16668d65c5d" },
   { key: "estrateclass", img: "5d3e50916390bf25816d1321b1027f2b" },
+  { key: "triwer", img: "dad48dcb14cab4f0cee0ebff672d98c6" },
+  { key: "luau", img: "9f76cc8a6df6db6842f4c4f15eb2eaf5" },
+  { key: "oftalmo", img: "2bf453809b38f56800cd5cf58dbc9699" },
+  { key: "coroinhas", img: "3cbd9db95d55bcc64829310b6335cbea", contain: true },
+  { key: "valorize", img: "0fb07efe5243be38922eb16668d65c5d" },
+  { key: "ejc", img: "01f597092797f4bd1b569bb7acbafe5f" },
 ] as const;
 
 /** Imagens dos 4 passos do processo, na ordem. */
