@@ -125,12 +125,12 @@ test.describe("home", () => {
     await expect(page.locator("[data-drift]")).toHaveClass(/is-paused/);
   });
 
-  test("processo: a rosácea começa apagada e termina acesa", async ({ page }, info) => {
+  test("processo: o logo HG começa como traço e termina aceso", async ({ page }, info) => {
     await page.goto("/");
-    const rose = page.getByRole("img", { name: /Rosácea que se constrói/ });
-    const glass = page.locator("[data-process] .sec-glass").last();
-    const opacity = () => glass.evaluate((el) => Number(getComputedStyle(el).opacity));
-    await rose.scrollIntoViewIfNeeded();
+    const logo = page.getByRole("img", { name: /Logo HG construído/ });
+    const solid = page.locator("[data-process] .solid");
+    const opacity = () => solid.evaluate((el) => Number(getComputedStyle(el).opacity));
+    await logo.scrollIntoViewIfNeeded();
     const pinned = await page.evaluate(() => CSS.supports("animation-timeline: view()"));
     if (info.project.name === "reduced-motion" || !pinned) {
       expect(await opacity()).toBe(1);
@@ -146,9 +146,9 @@ test.describe("home", () => {
       }, part);
     await at(0.2);
     await expect.poll(opacity).toBe(0);
-    await at(0.76);
+    await at(0.68);
     await expect.poll(opacity).toBe(1);
-    await expect(page.getByText("O que começa na escuta termina em luz.")).toBeVisible();
+    await expect(page.getByText("O que começa na escuta abre portas.")).toBeVisible();
   });
 
   test("com reduced-motion nada fica em loop", async ({ page }, info) => {
