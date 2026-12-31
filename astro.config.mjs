@@ -6,6 +6,8 @@ export default defineConfig({
   site: "https://hugudesign.com.br",
   integrations: [
     sitemap({
+      // O currículo só abre por link direto (fora do Google).
+      filter: (page) => !page.endsWith("/cv/"),
       i18n: { defaultLocale: "pt", locales: { pt: "pt-BR", en: "en", es: "es" } },
     }),
   ],

@@ -10,6 +10,7 @@ for (const [path, title] of [
   test(`currículo ${path}: título, PDF e sem violações (axe)`, async ({ page, request }) => {
     await page.goto(path);
     await expect(page).toHaveTitle(title);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     const pdf = page.locator('a[href$=".pdf"]');
     const res = await request.get((await pdf.getAttribute("href")) ?? "");
     expect(res.headers()["content-type"]).toContain("pdf");
@@ -45,4 +46,12 @@ test("home tem dados estruturados válidos e o sitemap lista os cases", async ({
   const map = await (await request.get("/sitemap-0.xml")).text();
   expect(map).toContain("https://hugudesign.com.br/projetos/mapa-espectro/");
   expect(map).not.toContain("/404");
+  expect(map).not.toContain("/cv/");
+});
+
+test("a home não aponta para o currículo", async ({ page }) => {
+  for (const path of ["/", "/en/", "/es/"]) {
+    await page.goto(path);
+    await expect(page.locator('a[href*="/cv"]')).toHaveCount(0);
+  }
 });
