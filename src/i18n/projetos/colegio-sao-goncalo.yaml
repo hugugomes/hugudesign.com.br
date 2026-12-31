@@ -1,0 +1,109 @@
+order: 6
+flag: catholicum
+accent: "#ff7a80"
+kicker:
+  {
+    pt: "Catholicum Studio · Identidade visual",
+    en: "Catholicum Studio · Visual identity",
+    es: "Catholicum Studio · Identidad visual",
+  }
+title: { pt: "Colégio São Gonçalo", en: "Colégio São Gonçalo", es: "Colégio São Gonçalo" }
+tagline:
+  {
+    pt: "Amar, cuidar e educar, dentro de um escudo.",
+    en: "To love, to care, to teach: inside one shield.",
+    es: "Amar, cuidar y educar, dentro de un escudo.",
+  }
+facts:
+  - label: { pt: "Cliente", en: "Client", es: "Cliente" }
+    value: { pt: "Colégio São Gonçalo", en: "Colégio São Gonçalo", es: "Colégio São Gonçalo" }
+  - label: { pt: "Ano", en: "Year", es: "Año" }
+    value: { pt: "2026", en: "2026", es: "2026" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value:
+      {
+        pt: "Identidade visual e manual de marca",
+        en: "Visual identity and brand guidelines",
+        es: "Identidad visual y manual de marca",
+      }
+  - label: { pt: "Crédito", en: "Credit", es: "Crédito" }
+    value: { pt: "Catholicum Studio", en: "Catholicum Studio", es: "Catholicum Studio" }
+hero:
+  src: ../../assets/projetos/sao-goncalo-fachada.webp
+  alt:
+    {
+      pt: "Aplicação da marca na fachada do colégio",
+      en: "The brand applied to the school façade",
+      es: "Aplicación de la marca en la fachada del colegio",
+    }
+blocks:
+  - type: text
+    title: { pt: "A marca", en: "The brand", es: "La marca" }
+    paras:
+      - {
+          pt: "O novo logo representa a renovação da escola sem romper com a sua história. O escudo minimalista transmite proteção, pertencimento e o caminho de formação integral vivido pelos alunos.",
+          en: "The new logo represents the school's renewal without breaking with its history. The minimalist shield conveys protection, belonging and the path of whole-person education lived by the students.",
+          es: "El nuevo logo representa la renovación de la escuela sin romper con su historia. El escudo minimalista transmite protección, pertenencia y el camino de formación integral que viven los alumnos.",
+        }
+      - {
+          pt: "Azul e vermelho reforçam a tradição, a confiança e a seriedade da instituição, enquanto a tipografia firme e contemporânea fortalece o posicionamento educacional.",
+          en: "Blue and red reinforce the institution's tradition, trust and seriousness, while firm, contemporary type strengthens its educational positioning.",
+          es: "El azul y el rojo refuerzan la tradición, la confianza y la seriedad de la institución, mientras la tipografía firme y contemporánea fortalece su posicionamiento educativo.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sao-goncalo-marca.webp
+        alt:
+          {
+            pt: "Símbolo do colégio sobre fundo azul",
+            en: "School symbol on a blue background",
+            es: "Símbolo del colegio sobre fondo azul",
+          }
+        caption: { pt: "O símbolo.", en: "The symbol.", es: "El símbolo." }
+      - src: ../../assets/projetos/sao-goncalo-padrao.webp
+        alt:
+          {
+            pt: "Padrão gráfico com corações em azul e vermelho",
+            en: "Graphic pattern with blue and red hearts",
+            es: "Patrón gráfico con corazones en azul y rojo",
+          }
+        caption: { pt: "Padrão gráfico.", en: "Graphic pattern.", es: "Patrón gráfico." }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sao-goncalo-uniforme.webp
+        alt:
+          {
+            pt: "Mochila e camisa do uniforme",
+            en: "Backpack and uniform shirt",
+            es: "Mochila y camiseta del uniforme",
+          }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sao-goncalo-jaqueta.webp
+        alt:
+          {
+            pt: "Jaqueta colegial com o escudo",
+            en: "Varsity jacket with the shield",
+            es: "Chaqueta colegial con el escudo",
+          }
+        caption: { pt: "Jaqueta colegial.", en: "Varsity jacket.", es: "Chaqueta colegial." }
+      - src: ../../assets/projetos/sao-goncalo-bolsa.webp
+        alt:
+          {
+            pt: "Bolsa com o lema Amar, Cuidar, Educar",
+            en: "Tote bag with the motto Amar, Cuidar, Educar",
+            es: "Bolsa con el lema Amar, Cuidar, Educar",
+          }
+        caption:
+          { pt: "Bolsa com o lema.", en: "Tote bag with the motto.", es: "Bolsa con el lema." }
+      - src: ../../assets/projetos/sao-goncalo-cracha.webp
+        alt: { pt: "Crachá da equipe", en: "Staff badge", es: "Credencial del equipo" }
+        caption: { pt: "Crachá.", en: "Staff badge.", es: "Credencial." }
+      - src: ../../assets/projetos/sao-goncalo-placa.webp
+        alt: { pt: "Placa de sala de aula", en: "Classroom sign", es: "Placa de aula" }
+        caption:
+          {
+            pt: "Sinalização das salas.",
+            en: "Classroom signage.",
+            es: "Señalización de las aulas.",
+          }

@@ -1,0 +1,151 @@
+---
+/**
+ * Catholicum Studio: dois cases com página e três desdobramentos, sempre com
+ * o crédito. Os desdobramentos se abrem de um recorte (clip-path) ao rolar.
+ */
+import { CATHOLICUM_CASES, CATHOLICUM_EXTENSIONS } from "../../config/home";
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+import { localizedPath } from "../../lib/i18n";
+import Img from "../Img.astro";
+import Arrow from "./Arrow.astro";
+import { homeImage } from "./images";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+---
+
+<section class="sec stk cat">
+  <div class="wrap stack">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.catLabel}</p>
+        <h2 class="h2">{t.catTitle}</h2>
+      </div>
+      <p class="lede">{t.catText}</p>
+    </div>
+
+    <ul class="cases">
+      {
+        CATHOLICUM_CASES.map((c) => (
+          <li>
+            <a href={localizedPath(lang, c.page)}>
+              <Img src={homeImage(c.img)} alt="" ratio="16 / 10" widths={[480, 800, 1200]} sizes="(max-width: 860px) 94vw, 640px" class="pic" />
+              <span class="cap">
+                <span><strong>{t.catholicum[c.key][0]}</strong> <span class="muted">{t.catholicum[c.key][1]}</span></span>
+                <span class="more">{t.seeProject} <Arrow /></span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <ul class="ext">
+      {
+        CATHOLICUM_EXTENSIONS.map((c) => (
+          <li>
+            <Img src={homeImage(c.img)} alt={t.catholicum[c.key][0]} ratio="16 / 10" widths={[320, 480, 800]} sizes="(max-width: 860px) 94vw, 420px" class="pic open" />
+            <span class="cap"><strong>{t.catholicum[c.key][0]}</strong> <span class="muted">{t.catholicum[c.key][1]}</span></span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="credit">{t.catCredit}</p>
+  </div>
+</section>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .lede {
+    margin: 0;
+    max-width: 360px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 32px 24px;
+  }
+  .cases {
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  }
+  .ext {
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  }
+  a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .cat :global(.pic) {
+    border-radius: 8px;
+  }
+  a :global(.pic img) {
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+  a:hover :global(.pic img) {
+    transform: scale(1.03);
+  }
+  .cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    padding-top: 14px;
+    font-size: 17px;
+  }
+  .ext .cap {
+    justify-content: flex-start;
+    gap: 4px 10px;
+    font-size: 15px;
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .credit {
+    margin: 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  @supports (animation-timeline: view()) {
+    .ext :global(.open) {
+      animation-name: unfold;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+  @keyframes unfold {
+    from {
+      clip-path: inset(18% 12% round 8px);
+    }
+    to {
+      clip-path: inset(0 round 8px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ext :global(.open) {
+      animation: none;
+    }
+    a :global(.pic img) {
+      transition: none;
+    }
+  }
+</style>

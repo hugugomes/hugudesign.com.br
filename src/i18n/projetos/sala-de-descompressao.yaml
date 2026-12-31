@@ -1,0 +1,102 @@
+order: 2
+flag: castro
+accent: "#6aaef0"
+kicker:
+  {
+    pt: "Congresso Espectro 2026 · Cenografia",
+    en: "Congresso Espectro 2026 · Set design",
+    es: "Congresso Espectro 2026 · Escenografía",
+  }
+title: { pt: "Sala de Descompressão", en: "Decompression Room", es: "Sala de Descompresión" }
+tagline:
+  {
+    pt: "Uma pausa para respirar no meio de tantas emoções.",
+    en: "A pause to breathe in the middle of so many emotions.",
+    es: "Una pausa para respirar en medio de tantas emociones.",
+  }
+facts:
+  - label: { pt: "Cliente", en: "Client", es: "Cliente" }
+    value:
+      {
+        pt: "Congresso Espectro · Grupo Empresarial Castro",
+        en: "Congresso Espectro · Grupo Empresarial Castro",
+        es: "Congresso Espectro · Grupo Empresarial Castro",
+      }
+  - label: { pt: "Ano", en: "Year", es: "Año" }
+    value: { pt: "2026", en: "2026", es: "2026" }
+  - label: { pt: "Escopo", en: "Scope", es: "Alcance" }
+    value:
+      {
+        pt: "Cenografia e comunicação visual das paredes",
+        en: "Set design and wall graphics",
+        es: "Escenografía y comunicación visual de las paredes",
+      }
+  - label: { pt: "Medidas", en: "Size", es: "Medidas" }
+    value: { pt: "6 m × 6 m × 2,70 m", en: "6 m × 6 m × 2.70 m", es: "6 m × 6 m × 2,70 m" }
+hero:
+  src: ../../assets/projetos/sala-frente.webp
+  alt:
+    {
+      pt: "Vista frontal da sala, com as paredes externas impressas",
+      en: "Front view of the room with printed outer walls",
+      es: "Vista frontal de la sala, con las paredes externas impresas",
+    }
+blocks:
+  - type: text
+    title: { pt: "A ideia", en: "The idea", es: "La idea" }
+    paras:
+      - {
+          pt: "Um espaço de acolhimento dentro do congresso, para quem precisava de alguns minutos longe do barulho da plenária.",
+          en: "A welcoming space inside the congress, for anyone who needed a few minutes away from the noise of the main hall.",
+          es: "Un espacio de acogida dentro del congreso, para quien necesitaba unos minutos lejos del ruido de la plenaria.",
+        }
+      - {
+          pt: "Por fora, as paredes contam por que o Congresso Espectro existe e apresentam a sala sensorial. Por dentro, o tom muda: azul profundo, poucas palavras e quatro pilares: acolhimento, ciência, comunidade e família.",
+          en: "Outside, the walls tell why Congresso Espectro exists and introduce the sensory room. Inside, the tone changes: deep blue, few words and four pillars: welcome, science, community and family.",
+          es: "Por fuera, las paredes cuentan por qué existe el Congresso Espectro y presentan la sala sensorial. Por dentro, el tono cambia: azul profundo, pocas palabras y cuatro pilares: acogida, ciencia, comunidad y familia.",
+        }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sala-interna.webp
+        alt:
+          {
+            pt: "Parede interna com a frase Este lugar foi pensado para você",
+            en: "Inner wall with the line This place was made for you, in Portuguese",
+            es: "Pared interna con la frase Este lugar fue pensado para ti, en portugués",
+          }
+  - type: images
+    items:
+      - src: ../../assets/projetos/sala-aerea.webp
+        alt:
+          {
+            pt: "Vista aérea da sala montada",
+            en: "Aerial view of the assembled room",
+            es: "Vista aérea de la sala montada",
+          }
+        caption:
+          {
+            pt: "Vista aérea. As quatro paredes e a leitura de fora para dentro.",
+            en: "Aerial view. The four walls and the reading from outside in.",
+            es: "Vista aérea. Las cuatro paredes y la lectura de afuera hacia adentro.",
+          }
+      - src: ../../assets/projetos/sala-fundos.webp
+        alt:
+          {
+            pt: "Parede dos fundos com a linha do tempo do evento",
+            en: "Back wall with the event timeline",
+            es: "Pared trasera con la línea de tiempo del evento",
+          }
+        caption:
+          {
+            pt: "Fundos. A história das edições e o “você está aqui”, em Foz do Iguaçu.",
+            en: "Back wall. The history of past editions and a “you are here” in Foz do Iguaçu.",
+            es: "Fondo. La historia de las ediciones y el “estás aquí”, en Foz do Iguaçu.",
+          }
+  - type: text
+    title: { pt: "Antes da gráfica", en: "Before printing", es: "Antes de la imprenta" }
+    paras:
+      - {
+          pt: "A sala foi montada em 3D com as artes aplicadas em cada parede, para girar, entrar e ver de cima antes da impressão. Leitura, emendas entre painéis e posição das portas foram conferidas na tela, e não no dia da montagem.",
+          en: "The room was built in 3D with the artwork applied to every wall, so it could be rotated, entered and seen from above before printing. Legibility, panel seams and door positions were checked on screen, not on installation day.",
+          es: "La sala se montó en 3D con las artes aplicadas en cada pared, para girar, entrar y ver desde arriba antes de imprimir. La lectura, las uniones entre paneles y la posición de las puertas se revisaron en pantalla, no el día del montaje.",
+        }

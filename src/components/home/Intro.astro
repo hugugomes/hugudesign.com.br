@@ -1,0 +1,257 @@
+---
+/**
+ * 3 · Manifesto: o texto acende palavra por palavra conforme a leitura,
+ * ao lado da grade de construção do monograma sendo desenhada.
+ * 4 · Em números: o Congresso Espectro 2026 em dígitos que giram como odômetro.
+ */
+import { homeText } from "../../i18n/home";
+import type { Lang } from "../../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = homeText[lang];
+const words = t.manifesto.split(" ");
+const range = (i: number) => {
+  const a = 18 + (i / words.length) * 42;
+  return `animation-range: cover ${a.toFixed(1)}% cover ${(a + 6).toFixed(1)}%`;
+};
+const stats = t.stats.map(([value, suffix, text, label]) => ({
+  suffix,
+  text,
+  label,
+  chars: [...value].map((ch) => (/\d/.test(ch) ? { digit: Number(ch) } : { sep: ch })),
+}));
+---
+
+<section class="sec mani stk">
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="eyebrow">{t.manifestoLabel}</p>
+      <h2 class="title">{t.manifestoA} <em class="serif accent">{t.manifestoB}</em></h2>
+      <p class="words">
+        {words.map((w, i) => <span class="word" style={range(i)}>{w} </span>)}
+      </p>
+    </div>
+    <svg class="draw" viewBox="0 0 400 400" role="img" aria-label={t.drawLabel} fill="none" stroke="currentColor" stroke-width="1">
+      <circle class="ln" pathLength="1" cx="200" cy="200" r="160"></circle>
+      <circle class="ln" pathLength="1" cx="200" cy="200" r="98.9"></circle>
+      <circle class="ln" pathLength="1" cx="139" cy="200" r="61.1"></circle>
+      <circle class="ln" pathLength="1" cx="261" cy="200" r="61.1"></circle>
+      <path class="ln" pathLength="1" d="M40 200H360M200 40V360M87 87L313 313M313 87L87 313"></path>
+      <path class="ln mono" pathLength="1" d="M101 140h66v120h-66zM233 140h66v120h-66zM167 200h66" stroke-width="2.5"></path>
+      <rect class="ln" pathLength="1" x="40" y="40" width="320" height="320"></rect>
+    </svg>
+  </div>
+</section>
+
+<section class="sec is-deep stk numbers">
+  <div class="wrap stack">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">{t.numbersLabel}</p>
+        <h2 class="h2">{t.numbersTitle}</h2>
+      </div>
+      <p class="lede">{t.numbersText}</p>
+    </div>
+    <ul class="stats">
+      {
+        stats.map((s) => (
+          <li>
+            <span class="sr-only">{s.label}</span>
+            <span class="num" aria-hidden="true">
+              {s.chars.map((c) =>
+                "digit" in c ? (
+                  <span class="digit">
+                    <span class="col" style={`--to: -${(c.digit ?? 0) * 10}%`}>
+                      <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                      <span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+                    </span>
+                  </span>
+                ) : (
+                  <span>{c.sep}</span>
+                ),
+              )}
+              <span class="suffix">{s.suffix}</span>
+            </span>
+            <span class="text" aria-hidden="true">{s.text}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="source">{t.numbersSource}</p>
+  </div>
+</section>
+
+<style>
+  .mani {
+    padding-block: 140px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 56px;
+    align-items: center;
+  }
+  .copy {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .title {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .words {
+    margin: 0;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.5;
+  }
+  @supports (animation-timeline: view()) {
+    .mani {
+      view-timeline-name: --mani;
+    }
+    .word {
+      opacity: 0.14;
+      animation-name: word-on;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --mani;
+    }
+  }
+  @keyframes word-on {
+    to {
+      opacity: 1;
+    }
+  }
+  .draw {
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+    color: var(--accent);
+  }
+  .mono {
+    color: var(--fg);
+  }
+  @supports (animation-timeline: view()) {
+    .draw .ln {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation-name: draw;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .lede {
+    margin: 0;
+    max-width: 420px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--deep-muted);
+  }
+  .stats {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .stats li {
+    padding: 32px 24px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .num {
+    display: flex;
+    align-items: flex-start;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(56px, 5.4vw, 88px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .suffix {
+    color: var(--sky);
+    white-space: pre;
+  }
+  .digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(var(--to));
+  }
+  .col span {
+    height: 1em;
+    line-height: 1em;
+  }
+  @supports (animation-timeline: view()) {
+    .col {
+      animation-name: spin;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+  @keyframes spin {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(var(--to));
+    }
+  }
+  .text {
+    font-size: 16px;
+    line-height: 1.45;
+    color: #c9d4e2;
+    max-width: 260px;
+  }
+  .source {
+    margin: 0;
+    font-size: 13px;
+    color: #8ea2ba;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .word,
+    .draw .ln,
+    .col {
+      animation: none !important;
+    }
+    .word {
+      opacity: 1;
+    }
+    .draw .ln {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

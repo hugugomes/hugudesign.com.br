@@ -1,0 +1,314 @@
+---
+/**
+ * Currículo (issue #15): página nos três idiomas e versão A4 limpa para impressão.
+ * O PDF em public/cv/ sai desta mesma página, com `npm run cv:pdf`.
+ */
+import photo from "../assets/projetos/cv-retrato.webp";
+import { LINKS } from "../config/links";
+import { CV_TOOLS, cvText } from "../i18n/cv";
+import { HTML_LANG, type Lang } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { alternates } from "../lib/i18n";
+import Img from "./Img.astro";
+import SiteFooter from "./SiteFooter.astro";
+import SiteNav from "./SiteNav.astro";
+import "../styles/home.css";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = cvText[lang];
+---
+
+<Base title={t.title} description={t.description} lang={HTML_LANG[lang]} alternates={alternates("cv")}>
+  <div class="cv">
+    <div class="screen"><SiteNav lang={lang} path="cv" /></div>
+    <main>
+      <header class="top enter" style="--i: 0">
+        <div class="photo"><Img src={photo} alt={t.photoAlt} ratio="4 / 5" widths={[240, 480]} sizes="200px" eager /></div>
+        <div class="who">
+          <h1>Hugu Gomes</h1>
+          <p class="role">{t.role}</p>
+          <ul class="contact">
+            <li>{t.place}</li>
+            <li><a href={`mailto:${LINKS.email}`}>{LINKS.email}</a></li>
+            <li><a href={LINKS.whatsapp}>+55 11 98073-7232</a></li>
+            <li><a href={LINKS.portfolio}>hugudesign.com.br</a></li>
+            <li>{t.langs}</li>
+          </ul>
+        </div>
+        <a class="btn btn-main pro screen" href={`/cv/hugu-gomes-cv-${lang}.pdf`} download>{t.download}</a>
+      </header>
+
+      <section class="row enter" style="--i: 1">
+        <h2>{t.hSummary}</h2>
+        <p class="summary">{t.summary}</p>
+      </section>
+
+      <section class="row enter" style="--i: 2">
+        <h2>{t.hExp}</h2>
+        <ol class="exp">
+          {t.exp.map(([org, when, role, text]) => (
+            <li>
+              <h3>{org}</h3>
+              <span class="when">{when}</span>
+              <p class="job">{role}</p>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="row enter" style="--i: 3">
+        <h2>{t.hEdu}</h2>
+        <ul class="edu">
+          {t.edu.map(([what, where]) => <li><strong>{what}</strong><span>{where}</span></li>)}
+        </ul>
+      </section>
+
+      <section class="row enter" style="--i: 4">
+        <h2>{t.hTools}</h2>
+        <p class="tools">{CV_TOOLS.join(" · ")}</p>
+      </section>
+    </main>
+    <div class="screen"><SiteFooter lang={lang} /></div>
+  </div>
+</Base>
+
+<style>
+  .cv {
+    padding-top: 12px;
+  }
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 72px var(--gutter) 110px;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 180px 1fr auto;
+    gap: 32px;
+    align-items: end;
+    padding-bottom: 48px;
+  }
+  .photo {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(56px, 8.4vw, 120px);
+    font-stretch: 72%;
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+  }
+  .role {
+    margin: 14px 0 0;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .contact {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .contact a {
+    color: inherit;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px 32px;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+  }
+  .summary {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 20px;
+    line-height: 1.55;
+  }
+  .exp,
+  .edu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 30px;
+  }
+  .exp li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 24px;
+    break-inside: avoid;
+  }
+  h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .when {
+    font-size: 15px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .exp p {
+    grid-column: 1 / -1;
+    margin: 0;
+    max-width: 66ch;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .exp .job {
+    color: var(--fg);
+    font-weight: 500;
+  }
+  .edu {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 20px 32px;
+  }
+  .edu span {
+    display: block;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .tools {
+    margin: 0;
+    font-size: 17px;
+  }
+  @media (max-width: 760px) {
+    main {
+      padding-top: 40px;
+    }
+    .top {
+      grid-template-columns: 96px 1fr;
+      gap: 20px;
+    }
+    .who {
+      display: contents;
+    }
+    .who h1 {
+      align-self: end;
+    }
+    .role,
+    .contact,
+    .top .btn {
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+    .contact {
+      flex-direction: column;
+    }
+    .top .btn {
+      justify-self: start;
+    }
+    .row {
+      grid-template-columns: 1fr;
+    }
+    .exp li {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm 15mm;
+    }
+    :global(body) {
+      background: #fff;
+      min-height: 0;
+    }
+    .screen {
+      display: none;
+    }
+    .cv {
+      --bg: #fff;
+      --fg: #0d1724;
+      --muted: #44505f;
+      --line: rgb(13 23 36 / 0.2);
+      --accent: #0b4f8a;
+      padding: 0;
+      background: #fff;
+      color: #0d1724;
+    }
+    .enter {
+      animation: none;
+    }
+    main {
+      padding: 0;
+      max-width: none;
+    }
+    .top {
+      grid-template-columns: 26mm 1fr;
+      gap: 7mm;
+      padding-bottom: 6mm;
+    }
+    .who {
+      display: block;
+    }
+    h1 {
+      font-size: 42pt;
+    }
+    .role {
+      margin-top: 2mm;
+      font-size: 12pt;
+    }
+    .contact {
+      flex-direction: row;
+      margin-top: 1.5mm;
+      gap: 0 5mm;
+      font-size: 10pt;
+    }
+    .row {
+      grid-template-columns: 26mm 1fr;
+      gap: 7mm;
+      padding: 5mm 0;
+    }
+    h2 {
+      font-size: 14pt;
+    }
+    .summary,
+    .exp p,
+    .tools {
+      font-size: 10.5pt;
+      line-height: 1.45;
+      max-width: none;
+    }
+    h3,
+    .edu strong {
+      font-size: 11.5pt;
+    }
+    .when,
+    .edu span {
+      font-size: 10pt;
+    }
+    .exp {
+      gap: 4mm;
+    }
+    .exp li {
+      grid-template-columns: 1fr auto;
+    }
+    .edu {
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm 7mm;
+    }
+  }
+</style>

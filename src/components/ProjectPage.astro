@@ -1,0 +1,288 @@
+---
+/**
+ * Página de projeto (issue #13), a partir dos cases do canvas aprovado.
+ * Sempre no azul-noite, com a cor da marca do cliente só nos detalhes.
+ */
+import { getImage } from "astro:assets";
+import { LINKS } from "../config/links";
+import { projectText } from "../i18n/projeto";
+import { HTML_LANG, type Lang } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import { alternates, localizedPath } from "../lib/i18n";
+import Arrow from "./home/Arrow.astro";
+import Img from "./Img.astro";
+import { type Project, projectHref } from "./projects";
+import SiteFooter from "./SiteFooter.astro";
+import SiteNav from "./SiteNav.astro";
+import "../styles/home.css";
+
+interface Props {
+  lang: Lang;
+  project: Project;
+  next: Project;
+}
+
+const { lang, project, next } = Astro.props;
+const d = project.data;
+const t = projectText[lang];
+const title = d.title[lang];
+const path = `projetos/${project.id}`;
+const og = await getImage({
+  src: d.hero.src,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
+const whatsapp = `${LINKS.whatsapp}?text=${encodeURIComponent(t.message.replace("{p}", title))}`;
+---
+
+<Base
+  title={title}
+  description={`${d.tagline[lang]} ${d.kicker[lang]}. Design: Hugu Gomes.`}
+  lang={HTML_LANG[lang]}
+  alternates={alternates(path)}
+  ogImage={og.src}
+>
+  <div class="case" style={`--accent: ${d.accent}`}>
+    <SiteNav lang={lang} path={path} themeToggle={false} />
+    <main>
+      <header class="wrap head">
+        <a class="more back" href={`${localizedPath(lang, "")}#trabalhos`}><span aria-hidden="true">←</span> {t.back}</a>
+        <p class="eyebrow enter" style="--i: 0">{d.kicker[lang]}</p>
+        <h1 class="enter" style="--i: 1">{title}</h1>
+        <p class="tag serif enter" style="--i: 2">{d.tagline[lang]}</p>
+        <dl class="enter" style="--i: 3">
+          {d.facts.map((f) => <div><dt>{f.label[lang]}</dt><dd>{f.value[lang]}</dd></div>)}
+        </dl>
+      </header>
+
+      <div class="wrap hero">
+        <Img src={d.hero.src} alt={d.hero.alt[lang]} widths={[640, 960, 1320, 2000]} sizes="(max-width: 1368px) 94vw, 1320px" eager class="shot" />
+      </div>
+
+      {
+        d.blocks.map((b) =>
+          b.type === "text" ? (
+            <section class="wrap text rv">
+              <h2>{b.title[lang]}</h2>
+              <div>{b.paras.map((p) => <p>{p[lang]}</p>)}</div>
+            </section>
+          ) : b.type === "palette" ? (
+            <section class="wrap text rv">
+              <h2>{b.title[lang]}</h2>
+              <ul class="palette">
+                {b.colors.map((c) => (
+                  <li><span class="sw" style={`background: ${c}`} /><span>{c}</span></li>
+                ))}
+              </ul>
+            </section>
+          ) : (
+            <section class:list={["wrap shots", `n${b.items.length}`, { tall: (b.items[0]?.src.height ?? 0) > (b.items[0]?.src.width ?? 0) }]}>
+              {b.items.map((i) => (
+                <figure class="rv">
+                  <Img src={i.src} alt={i.alt[lang]} widths={[480, 800, 1200, 2000]} sizes={b.items.length === 1 ? "(max-width: 1368px) 94vw, 1320px" : "(max-width: 860px) 94vw, 650px"} class="shot" />
+                  {i.caption && <figcaption>{i.caption[lang]}</figcaption>}
+                </figure>
+              ))}
+            </section>
+          ),
+        )
+      }
+
+      <section class="wrap end">
+        <div class="talk">
+          <h2>{t.ctaTitle}</h2>
+          <a class="btn btn-main pro" href={whatsapp} rel="noopener" target="_blank">{t.start}</a>
+        </div>
+        <a class="next" href={projectHref(lang, next)}>
+          <span class="eyebrow">{t.next}</span>
+          <span class="next-name">{next.data.title[lang]} <span class="more"><Arrow /></span></span>
+        </a>
+      </section>
+    </main>
+    <SiteFooter lang={lang} />
+  </div>
+</Base>
+
+<style>
+  .case {
+    --bg: var(--night);
+    --fg: var(--night-ink);
+    --muted: var(--deep-muted);
+    --line: rgb(238 241 245 / 0.14);
+    --skeleton-base: #0e1520;
+    background: var(--night);
+    color: var(--night-ink);
+    padding-top: 12px;
+    overflow-x: clip;
+  }
+  .wrap {
+    padding-inline: var(--gutter);
+    max-width: calc(var(--wrap) + var(--gutter) * 2);
+  }
+  .head {
+    padding-top: 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .back {
+    align-self: flex-start;
+    margin-bottom: 24px;
+    font-size: 15px;
+    color: var(--night-ink);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(52px, 9vw, 148px);
+    font-stretch: 72%;
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .tag {
+    margin: 0;
+    max-width: 880px;
+    font-style: italic;
+    font-size: clamp(24px, 2.6vw, 38px);
+    line-height: 1.2;
+    color: var(--accent);
+  }
+  dl {
+    margin: 18px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 24px;
+  }
+  dt {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  dd {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .hero {
+    padding-top: 56px;
+  }
+  .case :global(.shot) {
+    border-radius: 10px;
+  }
+  .text {
+    padding-top: 110px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 28px 48px;
+  }
+  .text h2 {
+    margin: 0;
+    font-size: clamp(30px, 3.2vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .text p {
+    margin: 0 0 16px;
+    font-size: 19px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .shots {
+    padding-top: 64px;
+    display: grid;
+    gap: 28px 24px;
+    align-items: start;
+  }
+  .n2,
+  .n4 {
+    grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  }
+  .n3 {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+  figure {
+    margin: 0;
+  }
+  .tall figure {
+    max-width: 380px;
+    width: 100%;
+    margin-inline: auto;
+  }
+  .tall :global(.shot) {
+    border-radius: 15% / 7%;
+  }
+  figcaption {
+    padding-top: 12px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .palette {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .sw {
+    display: block;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid rgb(238 241 245 / 0.2);
+  }
+  .end {
+    padding-block: 130px 90px;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+  .talk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .talk h2 {
+    margin: 0;
+    font-size: clamp(30px, 3.2vw, 46px);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .next {
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 24px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .next-name {
+    font-size: clamp(32px, 4.6vw, 64px);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  @media (max-width: 720px) {
+    .text {
+      padding-top: 80px;
+    }
+    .shots,
+    .hero {
+      padding-top: 40px;
+    }
+  }
+</style>

@@ -1,17 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page, test } from "@playwright/test";
-
-/** Espera as animações finitas terminarem antes de medir cores. */
-async function settle(page: Page) {
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((a) => a.effect?.getTiming().iterations !== Number.POSITIVE_INFINITY)
-        .map((a) => a.finished),
-    ),
-  );
-}
+import { expect, test } from "@playwright/test";
+import { settle } from "./settle";
 
 const CASE = "/projetos/tea-gv/";
 

@@ -1,0 +1,63 @@
+---
+import SiteNav from "../components/SiteNav.astro";
+/** Endereço que não existe. O Cloudflare Pages serve este arquivo com status 404. */
+import { notFoundText as t } from "../i18n/ui";
+import Base from "../layouts/Base.astro";
+import "../styles/home.css";
+---
+
+<Base title={t.title} description={t.text} noindex>
+  <div class="lost">
+    <SiteNav lang="pt" path="404" themeToggle={false} />
+    <main>
+      <p class="code" aria-hidden="true">4<span>0</span>4</p>
+      <h1>{t.heading}</h1>
+      <p class="text">{t.text}</p>
+      <div class="btns">
+        <a class="btn btn-main pro" href="/">{t.home}</a>
+        <a class="btn glass glass-btn" href="/#trabalhos">{t.work}</a>
+      </div>
+    </main>
+  </div>
+</Base>
+
+<style>
+  .lost {
+    min-height: 100dvh;
+    padding-top: 12px;
+    background: var(--night);
+    color: var(--night-ink);
+  }
+  main {
+    max-width: var(--wrap);
+    margin: 0 auto;
+    padding: 24px var(--gutter) 64px;
+  }
+  .code {
+    margin: 0;
+    font-stretch: 66%;
+    font-weight: 900;
+    font-size: clamp(200px, 40vw, 460px);
+    line-height: 0.85;
+    letter-spacing: -0.03em;
+  }
+  .code span {
+    color: var(--sky);
+  }
+  h1 {
+    margin: 32px 0 0;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .text {
+    margin: 12px 0 28px;
+    font-size: 17px;
+    color: var(--night-muted);
+  }
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

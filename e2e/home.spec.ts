@@ -1,11 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { settle } from "./settle";
 
 test.describe("home", () => {
   test("abre com título, nome e idioma", async ({ page }) => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Hugu Gomes/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hugu Gomes");
+    await expect(page.getByRole("heading", { level: 1, name: "Hugu Gomes" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   });
 
@@ -24,7 +25,7 @@ test.describe("home", () => {
 
   test("sem violações de acessibilidade (axe)", async ({ page }) => {
     await page.goto("/");
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+    await settle(page);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(results.violations).toEqual([]);
   });
@@ -58,6 +59,61 @@ test.describe("home", () => {
     expect(hrefs).toEqual(expect.arrayContaining(["pt-BR", "en", "es", "x-default"]));
   });
 
+  test("mostra os números confirmados do Congresso Espectro", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByText("Mais de 20 mil pessoas alcançadas")).toBeAttached();
+    await expect(page.getByText("96% de avaliação média nas 31 palestras")).toBeAttached();
+    await expect(page.getByRole("heading", { name: "Cada marca pede a sua forma." })).toBeVisible();
+  });
+
+  test("capa de carrossel abre o trilho e Esc fecha", async ({ page }) => {
+    await page.goto("/");
+    const cover = page.locator("[data-rail-open]").first();
+    const panel = page.locator("#rail-ricardo");
+    await expect(panel).toBeHidden();
+    await cover.click();
+    await expect(cover).toHaveAttribute("aria-expanded", "true");
+    await expect(panel).toBeVisible();
+    await expect(panel.locator("[data-rail-count]")).toHaveText("01 / 03");
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(cover).toHaveAttribute("aria-expanded", "false");
+    await expect(cover).toBeFocused();
+  });
+
+  test("estático abre no lightbox", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".minis [data-full]").first().click();
+    await expect(page.locator("dialog.lb")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.lb")).toBeHidden();
+  });
+
+  test("faixa e parede em movimento têm botão de pausa", async ({ page }, info) => {
+    test.skip(info.project.name === "reduced-motion", "sem movimento, sem botão");
+    await page.goto("/");
+    for (const sel of ["[data-strip-toggle]", "[data-drift-toggle]"]) {
+      const btn = page.locator(sel);
+      await btn.scrollIntoViewIfNeeded();
+      await btn.click();
+      await expect(btn).toHaveAttribute("aria-pressed", "true");
+    }
+    await expect(page.locator("[data-drift]")).toHaveClass(/is-paused/);
+  });
+
+  test("com reduced-motion nada fica em loop", async ({ page }, info) => {
+    test.skip(info.project.name !== "reduced-motion", "só no projeto reduced-motion");
+    await page.goto("/");
+    const loops = await page.evaluate(
+      () =>
+        document
+          .getAnimations()
+          .filter((a) => a.effect?.getComputedTiming().iterations === Number.POSITIVE_INFINITY)
+          .length,
+    );
+    expect(loops).toBe(0);
+  });
+
   test("botão de tema alterna e lembra a escolha", async ({ page }) => {
     await page.goto("/");
     const html = page.locator("html");
@@ -73,7 +129,7 @@ test.describe("home", () => {
 for (const path of ["/en/", "/es/"]) {
   test(`sem violações de acessibilidade em ${path} (axe)`, async ({ page }) => {
     await page.goto(path);
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+    await settle(page);
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
     expect(results.violations).toEqual([]);
   });

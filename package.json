@@ -20,13 +20,17 @@
     "test:cov": "vitest run --coverage",
     "e2e": "playwright test",
     "mutation": "stryker run",
+    "cv:pdf": "node scripts/cv-pdf.mjs",
     "check": "npm run lint && npm run typecheck && npm run arch && npm run knip && npm test",
     "prepare": "husky",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/archivo": "^6.0.2",
     "@fontsource/barlow": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/instrument-serif": "^6.0.1",
     "@sentry/browser": "^10.69.0",
     "astro": "^7.4.4"
   },

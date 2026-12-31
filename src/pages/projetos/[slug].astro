@@ -1,14 +1,23 @@
 ---
 /**
- * Páginas de projeto (/projetos/<nome>/). Cada case só é gerado quando a
- * flag dele está ligada em src/config/flags.ts.
+ * Páginas de projeto (/projetos/<nome>/). O TEA-GV tem layout próprio; os demais
+ * vêm de src/i18n/projetos/*.yaml e só existem com a flag ligada.
  */
+import ProjectPage from "../../components/ProjectPage.astro";
+import { visibleProjects } from "../../components/projects";
 import TeaGvPage from "../../components/TeaGvPage.astro";
 import { SHOW_TEAGV } from "../../config/flags";
 
-export function getStaticPaths() {
-  return SHOW_TEAGV ? [{ params: { slug: "tea-gv" } }] : [];
+export async function getStaticPaths() {
+  const all = await visibleProjects();
+  const pages = all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] ?? project },
+  }));
+  return SHOW_TEAGV ? [{ params: { slug: "tea-gv" }, props: {} }, ...pages] : pages;
 }
+
+const { project, next } = Astro.props;
 ---
 
-<TeaGvPage />
+{project && next ? <ProjectPage lang="pt" project={project} next={next} /> : <TeaGvPage />}
